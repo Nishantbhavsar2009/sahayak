@@ -136,7 +136,14 @@ async function runCheck() {
   err.hidden = true;
   $('message').removeAttribute('aria-invalid');
   await modelReady;
-  last = classify(text, modelFailed ? null : model);
+  const result = classify(text, modelFailed ? null : model);
+  if (result.verdict === 'empty') {
+    err.textContent = t().emptyInput;
+    err.hidden = false;
+    $('message').focus();
+    return;
+  }
+  last = result;
   renderResult(last);
   $('result').focus();
   $('result').scrollIntoView({ behavior: 'auto', block: 'start' });

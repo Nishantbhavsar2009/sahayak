@@ -570,7 +570,7 @@ function matchRule(rule, text) {
   return null;
 }
 
-const LINK_REASONS = {
+export const LINK_REASONS = {
   shortener: {
     en: 'It has a shortened link (like bit.ly) that hides where it really goes.',
     hi: 'इसमें छोटा किया हुआ लिंक (जैसे bit.ly) है, जो असली पता छिपाता है।',
