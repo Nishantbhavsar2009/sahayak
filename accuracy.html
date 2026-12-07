@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How accurate is Sahayak?</title>
+    <meta name="description" content="Honest test results for Sahayak's scam checker: what we measured, on which messages, and what the numbers do not mean." />
+    <meta name="theme-color" content="#0b3d63" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the results</a>
+    <header class="top">
+      <div class="wrap top-row">
+        <p class="brand"><span aria-hidden="true">🛡️</span> <span>Sahayak</span> <span lang="hi">सहायक</span></p>
+        <a class="btn btn-ghost" href="/" style="color:#fff;border-color:#fff">Back to the checker</a>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <h1>How accurate is this?</h1>
+      <p class="lead">Short answer: it catches most scam-style messages we tested, and rarely raises a false alarm on genuine ones. But we tested it on <strong>made-up and synthetic messages</strong>, not on real messages people received. Nobody can promise it catches every scam.</p>
+
+      <section class="card" aria-labelledby="h-head">
+        <h2 id="h-head">Main result: our 60 hand-written test messages</h2>
+        <p class="big-number" id="headline">Loading…</p>
+        <p>We wrote 60 short messages: 30 that look like Indian scams (fake KYC, electricity cut, UPI "refund", lottery, courier, digital arrest, job and loan offers…) and 30 genuine messages that look similar (bank OTPs, debit alerts, real electricity bills, deliveries, family chats). English, Hindi and Hinglish.</p>
+        <p>"Caught" means Sahayak said <strong>Be careful</strong> or <strong>Likely scam</strong>. "Wrongly flagged" means it said one of those for a genuine message.</p>
+        <p><strong>Be cautious about this number.</strong> We froze this test set (git commit <code id="commit"></code>) before writing any rules or training the model, and never trained on it. But the same team wrote the test messages and then wrote the rules, so the rules may fit our own writing style. The external test below is the fairer check.</p>
+        <section lang="hi" class="privacy" aria-label="हिंदी में सार">
+          <p><strong>हिंदी में:</strong> <span id="headline-hi"></span> ये संदेश हमने ख़ुद लिखे हैं, असली लोगों के मैसेज नहीं हैं। इसलिए असली दुनिया में नतीजे कम भी हो सकते हैं।</p>
+        </section>
+      </section>
+
+      <section class="card" aria-labelledby="h-ext">
+        <h2 id="h-ext">External check: 120 messages we did not write</h2>
+        <p id="external">Loading…</p>
+        <p>This is the <em>Indian Multilingual Scam Message Dataset</em> by karanverma19 on Hugging Face (Apache-2.0): 60 scam and 60 legitimate messages in Hindi, Hinglish and English. We used it only for testing. Many of its messages are short and template-like, so it is also not the same as real life.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-abl">
+        <h2 id="h-abl">Does the trained model help? (rules vs model vs both)</h2>
+        <p>Sahayak has two parts: <strong>red-flag rules</strong> we wrote for Indian scam patterns, and a <strong>small model we trained</strong> on example messages. We tested each part alone and both together.</p>
+        <div class="table-wrap"><table id="ablation"><caption class="visually-hidden">Ablation results</caption></table></div>
+        <p class="hint">For "model only", 50% or more scam-likeness counts as Be careful and 80% or more as Likely scam. In the combined system the model can only nudge the score, so it can never make a message red on its own.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-lang">
+        <h2 id="h-lang">By language (combined system)</h2>
+        <div class="table-wrap"><table id="bylang"><caption class="visually-hidden">Results by language</caption></table></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-syn">
+        <h2 id="h-syn">Synthetic data checks</h2>
+        <p id="synthetic">Loading…</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-not">
+        <h2 id="h-not">What these numbers do NOT mean</h2>
+        <ul class="reasons good">
+          <li>They are not real-world accuracy. No test set here contains real messages sent to real people.</li>
+          <li>We have not run a study with older users. Nobody's opinion or result is claimed here.</li>
+          <li>New scam types appear all the time. A "Looks safe" result is not a guarantee.</li>
+          <li>The Hindi wording was written by the team and is being checked by a native speaker.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="h-all">
+        <h2 id="h-all">Every hand-written test message and Sahayak's answer</h2>
+        <details>
+          <summary>Show all 60 messages</summary>
+          <div class="table-wrap"><table id="all"><caption class="visually-hidden">All test messages</caption></table></div>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="h-how">
+        <h2 id="h-how">How the computer decides</h2>
+        <ol>
+          <li>The message is cleaned up the same way every time (small letters, Hindi digits to 0-9, hidden characters removed, tricks like "acc0unt" fixed).</li>
+          <li><strong>Rules</strong> look for red flags: asking for an OTP or PIN, a PIN to "receive" money, .apk files, shortened or fake-looking links, threats to block your account or cut your electricity, prizes, fees, secrecy, "digital arrest". Each adds points. Safe signs (like "do not share this OTP") take points away.</li>
+          <li><strong>The model</strong> breaks the message into small letter-chunks (2 to 5 characters, so it copes with Hinglish spellings), weighs each chunk by what it learned from about 7,000 example messages, and outputs a scam-likeness score. It adds or removes up to 2 points.</li>
+          <li>Very serious red flags (OTP/PIN request, PIN to receive money, .apk, digital arrest, screen-sharing apps) always give <strong>Likely scam</strong>. Otherwise 3+ points is Likely scam, 1.5+ is Be careful, less is Looks safe.</li>
+        </ol>
+        <p>The training data: the UCI SMS Spam Collection (5,574 English SMS, CC BY 4.0) and Ridham115's Indian Scam SMS dataset (1,580 synthetic messages, CC BY 4.0). Full credits are in the <a href="https://github.com/Nishantbhavsar2009/sahayak">source code</a>.</p>
+      </section>
+      <p><a class="big-link" href="/">Back to the checker</a></p>
+    </main>
+    <script type="module" src="/src/accuracy.js"></script>
+  </body>
+</html>

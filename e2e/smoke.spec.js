@@ -1,0 +1,80 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('a KYC scam example shows "Likely scam", red flags, highlights and 1930', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Sahayak');
+  await page.getByRole('button', { name: /Bank KYC message/ }).click();
+  const verdict = page.locator('#verdict');
+  await expect(verdict).toHaveClass(/v-scam/);
+  await expect(verdict).toContainText('Likely scam');
+  await expect(page.locator('#reasons li')).not.toHaveCount(0);
+  expect(await page.locator('#marked mark').count()).toBeGreaterThan(1);
+  await expect(page.locator('a[href="tel:1930"]')).toBeVisible();
+  await expect(page.locator('a[href="https://sancharsaathi.gov.in/sfc/"]')).toBeVisible();
+  await expect(page.locator('#model-line')).toContainText('%');
+});
+
+test('a genuine bank OTP looks safe', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Bank OTP message/ }).click();
+  await expect(page.locator('#verdict')).toHaveClass(/v-safe/);
+});
+
+test('typed Hinglish scam + Hindi toggle', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Paste or type the message here').fill('Sir galti se paise bhej diye, request accept karke apna UPI PIN daal do');
+  await page.getByRole('button', { name: 'Check this message' }).click();
+  await expect(page.locator('#verdict')).toHaveClass(/v-scam/);
+  await page.getByRole('button', { name: 'Switch to Hindi' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
+  await expect(page.locator('#verdict')).toContainText('शायद ठगी है');
+});
+
+test('empty input shows an error, not a verdict', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Check this message' }).click();
+  await expect(page.locator('#form-error')).toBeVisible();
+  await expect(page.locator('#result')).toBeHidden();
+});
+
+test('accuracy page shows the headline numbers', async ({ page }) => {
+  await page.goto('/accuracy.html');
+  await expect(page.locator('#headline')).toContainText(/Caught \d+ of 30/);
+  await expect(page.locator('#ablation tbody tr')).toHaveCount(6);
+});
+
+test('checking a message sends nothing over the network', async ({ page, baseURL }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  const after = [];
+  page.on('request', (r) => after.push(`${r.method()} ${r.url()}`));
+  await page.getByLabel('Paste or type the message here').fill('Private test 98765 secret words');
+  await page.getByRole('button', { name: 'Check this message' }).click();
+  await expect(page.locator('#verdict')).toBeVisible();
+  await page.getByRole('button', { name: /Electricity cut/ }).click();
+  await expect(page.locator('#verdict')).toHaveClass(/v-scam/);
+  // Nothing at all is requested after the page has loaded: the message never leaves the browser.
+  expect(after.filter((x) => !x.startsWith('GET ' + new URL(baseURL).origin))).toEqual([]);
+  expect(after.some((x) => x.includes('secret'))).toBe(false);
+});
+
+for (const path of ['/', '/accuracy.html']) {
+  test(`axe finds no accessibility violations on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    if (path === '/') await page.getByRole('button', { name: /Bank KYC message/ }).click();
+    else await page.locator('details summary').click();
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  });
+}
+
+test('reads a screenshot with on-device OCR', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto('/');
+  await page.locator('#shot').setInputFiles('e2e/fixtures/scam-screenshot.png');
+  await expect(page.locator('#ocr-status')).toContainText('Done', { timeout: 90_000 });
+  await expect(page.locator('#message')).toHaveValue(/disconnected/i);
+  await page.getByRole('button', { name: 'Check this message' }).click();
+  await expect(page.locator('#verdict')).toHaveClass(/v-scam/);
+});

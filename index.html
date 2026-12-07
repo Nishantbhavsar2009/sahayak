@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sahayak: is this message a scam?</title>
+    <meta name="description" content="Paste or screenshot an SMS or WhatsApp message. Sahayak says Safe, Be careful or Likely scam, shows the red flags, and tells you what to do, in Hindi or English. Private and offline." />
+    <meta name="theme-color" content="#0b3d63" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#message" data-i18n="skip">Skip to the message box</a>
+    <header class="top">
+      <div class="wrap top-row">
+        <p class="brand"><span aria-hidden="true" class="logo">🛡️</span> <span>Sahayak</span> <span lang="hi">सहायक</span></p>
+        <button type="button" id="lang" class="btn btn-ghost" data-i18n="langButton" data-i18n-label="langButtonLabel">हिंदी में देखें</button>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <h1 data-i18n="title">Sahayak: is this message a scam?</h1>
+      <p class="lead" data-i18n="tagline">Paste a message you got on SMS or WhatsApp. Sahayak tells you if it looks like a scam, and what to do.</p>
+      <p class="privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">Private: the message is checked on this phone. Nothing is sent anywhere.</span></p>
+
+      <form id="form" class="card" novalidate>
+        <label for="message" class="label" data-i18n="inputLabel">Paste or type the message here</label>
+        <p id="message-hint" class="hint" data-i18n="inputHint">Tip: press and hold in the box, then tap "Paste".</p>
+        <textarea id="message" rows="6" aria-describedby="message-hint form-error" autocomplete="off" spellcheck="false"></textarea>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="check" data-i18n="check">Check this message</button>
+          <label class="btn btn-secondary file-btn" for="shot">
+            <span aria-hidden="true">📷</span> <span data-i18n="screenshot">Read a screenshot</span>
+          </label>
+          <input type="file" id="shot" accept="image/*" class="visually-hidden" aria-describedby="shot-hint" />
+          <button type="button" class="btn btn-ghost" id="clear" data-i18n="clear">Clear</button>
+        </div>
+        <p id="shot-hint" class="hint" data-i18n="screenshotHint">Pick a screenshot of the message. The text is read on this phone (first time: downloads about 8 MB).</p>
+        <p id="ocr-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="result" class="result" aria-labelledby="result-heading" hidden tabindex="-1">
+        <h2 id="result-heading" class="visually-hidden" data-i18n="resultHeading">Result</h2>
+        <div id="verdict" class="verdict">
+          <span class="verdict-icon" aria-hidden="true"></span>
+          <div>
+            <p class="verdict-word"></p>
+            <p class="verdict-line"></p>
+          </div>
+        </div>
+        <div class="speak-row">
+          <button type="button" class="btn btn-secondary" id="speak"><span aria-hidden="true">🔊</span> <span id="speak-label" data-i18n="readAloud">Read aloud</span></button>
+          <p id="speak-note" class="hint" hidden></p>
+        </div>
+
+        <div class="card do-now">
+          <h3 data-i18n="doHeading">What to do now</h3>
+          <p id="main-advice" class="main-advice"></p>
+          <div id="help-cards" class="help-cards">
+            <div class="help lost">
+              <h4 data-i18n="lostHeading">Already paid money or shared an OTP?</h4>
+              <p data-i18n="lostBody"></p>
+              <p class="help-links">
+                <a class="btn btn-danger" href="tel:1930"><span aria-hidden="true">📞</span> <span data-i18n="call1930">Call 1930 now</span></a>
+                <a class="ext" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="cyberLink">Report at cybercrime.gov.in</a>
+              </p>
+            </div>
+            <div class="help noloss">
+              <h4 data-i18n="noLossHeading">No money lost?</h4>
+              <p data-i18n="noLossBody"></p>
+              <p class="help-links"><a class="ext" href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer" data-i18n="chakshuLink">Report on Chakshu</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="whyHeading">Why Sahayak thinks so</h3>
+          <ul id="reasons" class="reasons"></ul>
+          <div id="good-wrap" hidden>
+            <h4 data-i18n="goodSigns">Signs that it may be genuine</h4>
+            <ul id="good" class="reasons good"></ul>
+          </div>
+          <p id="model-line" class="model-line"></p>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="highlightHeading">The worrying words are marked in the message</h3>
+          <blockquote id="marked" class="marked"></blockquote>
+        </div>
+      </section>
+
+      <section class="card examples" aria-labelledby="ex-heading">
+        <h2 id="ex-heading" data-i18n="examples">Try an example message</h2>
+        <p class="hint" data-i18n="examplesNote">These examples are made up for practice.</p>
+        <ul id="samples" class="samples"></ul>
+      </section>
+
+      <p><a class="big-link" href="/accuracy.html" data-i18n="accuracyLink">How accurate is this?</a></p>
+    </main>
+
+    <footer class="wrap foot">
+      <p data-i18n="footerHow"></p>
+      <p data-i18n="footerLimits"></p>
+      <p data-i18n="installHint"></p>
+      <p id="offline" class="hint" hidden data-i18n="offlineReady"></p>
+      <p><a href="https://github.com/Nishantbhavsar2009/sahayak" target="_blank" rel="noopener noreferrer" data-i18n="footerCredits">Credits and source code</a></p>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
