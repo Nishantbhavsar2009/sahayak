@@ -51,7 +51,7 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.startsWith('/tesseract/')) {
     e.respondWith(
       caches.open(OCR_CACHE).then(async (c) => {
-        const hit = await c.match(req);
+        const hit = await c.match(req, { ignoreVary: true });
         if (hit) return hit;
         const res = await fetch(req);
         if (res.ok) c.put(req, res.clone());
@@ -64,12 +64,12 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(req).catch(async () => {
         const c = await caches.open(CACHE);
-        return (await c.match(url.pathname, { ignoreSearch: true })) || (await c.match(url.pathname + '.html')) || c.match('/index.html');
+        return (await c.match(url.pathname, { ignoreSearch: true, ignoreVary: true })) || (await c.match(url.pathname + ".html", { ignoreVary: true })) || c.match("/index.html", { ignoreVary: true });
       }),
     );
     return;
   }
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
+  e.respondWith(caches.match(req, { ignoreSearch: true, ignoreVary: true }).then((hit) => hit || fetch(req)));
 });
 `;
 writeFileSync(join(dist, 'sw.js'), sw);
