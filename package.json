@@ -1,0 +1,28 @@
+{
+  "name": "sahayak",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Is this message a scam? A private, offline, Hindi/English checker for parents and grandparents.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build-sw.mjs",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:py": "ml/.venv/bin/python -m pytest -q ml/tests",
+    "e2e": "playwright test",
+    "eval": "node scripts/evaluate.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/hin": "^1.0.0",
+    "tesseract.js": "^7.0.0"
+  }
+}

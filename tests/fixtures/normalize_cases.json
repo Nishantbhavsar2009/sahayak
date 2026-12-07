@@ -1,0 +1,692 @@
+[
+ {
+  "input": "",
+  "normalized": "",
+  "model_text": ""
+ },
+ {
+  "input": "   Hello   WORLD  ",
+  "normalized": "hello world",
+  "model_text": "hello world"
+ },
+ {
+  "input": "Your acc0unt is b1ocked, upd4te n0w",
+  "normalized": "your account is biocked, update now",
+  "model_text": "your account is biocked, update now"
+ },
+ {
+  "input": "OTP 123456 do not share",
+  "normalized": "otp 123456 do not share",
+  "model_text": "otp 000000 do not share"
+ },
+ {
+  "input": "प्रिय ग्राहक, आपका खाता ०५ दिन में बंद",
+  "normalized": "प्रिय ग्राहक, आपका खाता 05 दिन में बंद",
+  "model_text": "प्रिय ग्राहक, आपका खाता 00 दिन में बंद"
+ },
+ {
+  "input": "Zero​width‌join‍text﻿",
+  "normalized": "zerowidthjointext",
+  "model_text": "zerowidthjointext"
+ },
+ {
+  "input": "tabs\tand\nnewlines\r\nhere",
+  "normalized": "tabs and newlines here",
+  "model_text": "tabs and newlines here"
+ },
+ {
+  "input": "non breaking space",
+  "normalized": "non breaking space",
+  "model_text": "non breaking space"
+ },
+ {
+  "input": "Click http://sbi-kyc.xyz/a?b=1 now",
+  "normalized": "click http://sbi-kyc.xyz/a?b=1 now",
+  "model_text": "click xurlx now"
+ },
+ {
+  "input": "visit bit.ly/abc123 or www.Example.com/x",
+  "normalized": "visit bit.ly/abc123 or www.example.com/x",
+  "model_text": "visit xurlx or xurlx"
+ },
+ {
+  "input": "Pay at amazon.in/track today",
+  "normalized": "pay at amazon.in/track today",
+  "model_text": "pay at xurlx today"
+ },
+ {
+  "input": "Ünïcödé ÀÇÇÉNTS",
+  "normalized": "ünïcödé àççénts",
+  "model_text": "ünïcödé àççénts"
+ },
+ {
+  "input": "é composed",
+  "normalized": "é composed",
+  "model_text": "é composed"
+ },
+ {
+  "input": "emoji 😀 test 🎉 ok",
+  "normalized": "emoji 😀 test 🎉 ok",
+  "model_text": "emoji 😀 test 🎉 ok"
+ },
+ {
+  "input": "KBC ₹25,00,000 jeeto!!!",
+  "normalized": "kbc ₹25,00,000 jeeto!!!",
+  "model_text": "kbc ₹00,00,000 jeeto!!!"
+ },
+ {
+  "input": "UPI PIN daalo aur paise pao",
+  "normalized": "upi pin daalo aur paise pao",
+  "model_text": "upi pin daalo aur paise pao"
+ },
+ {
+  "input": "rs.500 a/c xx1234",
+  "normalized": "rs.500 a/c xx1234",
+  "model_text": "rs.000 a/c xx0000"
+ },
+ {
+  "input": "İstanbul",
+  "normalized": "i̇stanbul",
+  "model_text": "i̇stanbul"
+ },
+ {
+  "input": "Dear SBI customer, your YONO account will be blocked today due to pending KYC. Update PAN immediately: http://sbi-kyc-update.xyz/login",
+  "normalized": "dear sbi customer, your yono account will be blocked today due to pending kyc. update pan immediately: http://sbi-kyc-update.xyz/login",
+  "model_text": "dear sbi customer, your yono account will be blocked today due to pending kyc. update pan immediately: xurlx"
+ },
+ {
+  "input": "Dear Consumer, your electricity power will be disconnected tonight at 9.30 PM because your previous month bill was not updated. Please immediately contact our electricity officer 7894561230. Thank you",
+  "normalized": "dear consumer, your electricity power will be disconnected tonight at 9.30 pm because your previous month bill was not updated. please immediately contact our electricity officer 7894561230. thank you",
+  "model_text": "dear consumer, your electricity power will be disconnected tonight at 0.00 pm because your previous month bill was not updated. please immediately contact our electricity officer 0000000000. thank you"
+ },
+ {
+  "input": "Priya grahak aapka bijli connection aaj raat 9:30 baje kaat diya jayega kyunki pichle mahine ka bill update nahi hua. Turant bijli adhikari se sampark karein 8123456790",
+  "normalized": "priya grahak aapka bijli connection aaj raat 9:30 baje kaat diya jayega kyunki pichle mahine ka bill update nahi hua. turant bijli adhikari se sampark karein 8123456790",
+  "model_text": "priya grahak aapka bijli connection aaj raat 0:00 baje kaat diya jayega kyunki pichle mahine ka bill update nahi hua. turant bijli adhikari se sampark karein 0000000000"
+ },
+ {
+  "input": "प्रिय उपभोक्ता, आपका बिजली कनेक्शन आज रात 9:30 बजे काट दिया जाएगा। पिछले महीने का बिल अपडेट नहीं हुआ है। तुरंत बिजली अधिकारी से संपर्क करें 9123456780",
+  "normalized": "प्रिय उपभोक्ता, आपका बिजली कनेक्शन आज रात 9:30 बजे काट दिया जाएगा। पिछले महीने का बिल अपडेट नहीं हुआ है। तुरंत बिजली अधिकारी से संपर्क करें 9123456780",
+  "model_text": "प्रिय उपभोक्ता, आपका बिजली कनेक्शन आज रात 0:00 बजे काट दिया जाएगा। पिछले महीने का बिल अपडेट नहीं हुआ है। तुरंत बिजली अधिकारी से संपर्क करें 0000000000"
+ },
+ {
+  "input": "Congratulations! You have received a cashback of Rs 2,500 from PhonePe. To receive the amount in your account, approve the request and enter your UPI PIN.",
+  "normalized": "congratulations! you have received a cashback of rs 2,500 from phonepe. to receive the amount in your account, approve the request and enter your upi pin.",
+  "model_text": "congratulations! you have received a cashback of rs 0,000 from phonepe. to receive the amount in your account, approve the request and enter your upi pin."
+ },
+ {
+  "input": "Sir maine galti se aapko 5000 bhej diye. Maine aapko request bheji hai, please accept karke apna UPI PIN daal dijiye, paise wapas aa jayenge",
+  "normalized": "sir maine galti se aapko 5000 bhej diye. maine aapko request bheji hai, please accept karke apna upi pin daal dijiye, paise wapas aa jayenge",
+  "model_text": "sir maine galti se aapko 0000 bhej diye. maine aapko request bheji hai, please accept karke apna upi pin daal dijiye, paise wapas aa jayenge"
+ },
+ {
+  "input": "KBC LOTTERY: Your mobile number has won Rs 25,00,000 in the Kaun Banega Crorepati lucky draw. To claim your prize contact Rana Pratap on WhatsApp 9871234560. Pay processing fee Rs 12,500.",
+  "normalized": "kbc lottery: your mobile number has won rs 25,00,000 in the kaun banega crorepati lucky draw. to claim your prize contact rana pratap on whatsapp 9871234560. pay processing fee rs 12,500.",
+  "model_text": "kbc lottery: your mobile number has won rs 00,00,000 in the kaun banega crorepati lucky draw. to claim your prize contact rana pratap on whatsapp 0000000000. pay processing fee rs 00,000."
+ },
+ {
+  "input": "बधाई हो! आपने 25 लाख रुपये की लॉटरी जीती है। इनाम पाने के लिए 15000 रुपये प्रोसेसिंग फीस जमा करें और इस नंबर पर कॉल करें 9988776655",
+  "normalized": "बधाई हो! आपने 25 लाख रुपये की लॉटरी जीती है। इनाम पाने के लिए 15000 रुपये प्रोसेसिंग फीस जमा करें और इस नंबर पर कॉल करें 9988776655",
+  "model_text": "बधाई हो! आपने 00 लाख रुपये की लॉटरी जीती है। इनाम पाने के लिए 00000 रुपये प्रोसेसिंग फीस जमा करें और इस नंबर पर कॉल करें 0000000000"
+ },
+ {
+  "input": "India Post: Your parcel is held at our warehouse due to incomplete address. Update your address within 24 hours or it will be returned: https://indiapost-redelivery.top/in",
+  "normalized": "india post: your parcel is held at our warehouse due to incomplete address. update your address within 24 hours or it will be returned: https://indiapost-redelivery.top/in",
+  "model_text": "india post: your parcel is held at our warehouse due to incomplete address. update your address within 00 hours or it will be returned: xurlx"
+ },
+ {
+  "input": "This is FedEx. A parcel in your name to Taiwan has been seized by customs. It contains 5 passports and 200 grams of MDMA. Press 1 to talk to our officer or your Aadhaar will be linked to the case.",
+  "normalized": "this is fedex. a parcel in your name to taiwan has been seized by customs. it contains 5 passports and 200 grams of mdma. press 1 to talk to our officer or your aadhaar will be linked to the case.",
+  "model_text": "this is fedex. a parcel in your name to taiwan has been seized by customs. it contains 0 passports and 000 grams of mdma. press 0 to talk to our officer or your aadhaar will be linked to the case."
+ },
+ {
+  "input": "Main Mumbai Cyber Crime se bol raha hoon. Aapke Aadhaar se money laundering case register hua hai. Aap digital arrest mein hain, video call cut mat kijiye aur kisi ko mat batana.",
+  "normalized": "main mumbai cyber crime se bol raha hoon. aapke aadhaar se money laundering case register hua hai. aap digital arrest mein hain, video call cut mat kijiye aur kisi ko mat batana.",
+  "model_text": "main mumbai cyber crime se bol raha hoon. aapke aadhaar se money laundering case register hua hai. aap digital arrest mein hain, video call cut mat kijiye aur kisi ko mat batana."
+ },
+ {
+  "input": "Notice from CBI: An arrest warrant has been issued against you in a money laundering case. Join the video call with the investigating officer immediately. Do not inform anyone, this is a confidential matter.",
+  "normalized": "notice from cbi: an arrest warrant has been issued against you in a money laundering case. join the video call with the investigating officer immediately. do not inform anyone, this is a confidential matter.",
+  "model_text": "notice from cbi: an arrest warrant has been issued against you in a money laundering case. join the video call with the investigating officer immediately. do not inform anyone, this is a confidential matter."
+ },
+ {
+  "input": "TRAI: Your mobile number will be blocked in 2 hours due to illegal activity registered on your Aadhaar. Press 9 to speak to customer care.",
+  "normalized": "trai: your mobile number will be blocked in 2 hours due to illegal activity registered on your aadhaar. press 9 to speak to customer care.",
+  "model_text": "trai: your mobile number will be blocked in 0 hours due to illegal activity registered on your aadhaar. press 0 to speak to customer care."
+ },
+ {
+  "input": "Part time job offer! Earn Rs 3000-8000 daily from home by liking YouTube videos. No investment. Contact HR on Telegram @easyearn_hr",
+  "normalized": "part time job offer! earn rs 3000-8000 daily from home by liking youtube videos. no investment. contact hr on telegram @easyearn_hr",
+  "model_text": "part time job offer! earn rs 0000-0000 daily from home by liking youtube videos. no investment. contact hr on telegram @easyearn_hr"
+ },
+ {
+  "input": "Ghar baithe kamaye 5000 roz! Sirf YouTube videos like karo. Abhi join karo Telegram pe: t.me/dailytask_earn",
+  "normalized": "ghar baithe kamaye 5000 roz! sirf youtube videos like karo. abhi join karo telegram pe: t.me/dailytask_earn",
+  "model_text": "ghar baithe kamaye 0000 roz! sirf youtube videos like karo. abhi join karo telegram pe: xurlx"
+ },
+ {
+  "input": "Join our VIP stock tips group. Guaranteed returns of 300% in 1 month, double your money with zero risk. Limited seats, register now: bit.ly/vip-trade99",
+  "normalized": "join our vip stock tips group. guaranteed returns of 300% in 1 month, double your money with zero risk. limited seats, register now: bit.ly/vip-trade99",
+  "model_text": "join our vip stock tips group. guaranteed returns of 000% in 0 month, double your money with zero risk. limited seats, register now: xurlx"
+ },
+ {
+  "input": "Pre-approved instant loan of Rs 5,00,000 without CIBIL check. No documents needed. Download the app now: http://quickcash-loan.in/app.apk",
+  "normalized": "pre-approved instant loan of rs 5,00,000 without cibil check. no documents needed. download the app now: http://quickcash-loan.in/app.apk",
+  "model_text": "pre-approved instant loan of rs 0,00,000 without cibil check. no documents needed. download the app now: xurlx"
+ },
+ {
+  "input": "HDFC Bank: Your account has been temporarily suspended. To reactivate, please share the OTP you just received with our executive who will call you shortly.",
+  "normalized": "hdfc bank: your account has been temporarily suspended. to reactivate, please share the otp you just received with our executive who will call you shortly.",
+  "model_text": "hdfc bank: your account has been temporarily suspended. to reactivate, please share the otp you just received with our executive who will call you shortly."
+ },
+ {
+  "input": "Hi Mum, this is my new number, my phone fell in water. I need to pay a bill urgently, can you send Rs 18,000 to this UPI ID? I will return it tomorrow. Don't call, I can't talk right now.",
+  "normalized": "hi mum, this is my new number, my phone fell in water. i need to pay a bill urgently, can you send rs 18,000 to this upi id? i will return it tomorrow. don't call, i can't talk right now.",
+  "model_text": "hi mum, this is my new number, my phone fell in water. i need to pay a bill urgently, can you send rs 00,000 to this upi id? i will return it tomorrow. don't call, i can't talk right now."
+ },
+ {
+  "input": "Papa mera phone kharab ho gaya, ye mera naya number hai. Urgent 15000 chahiye hospital ke liye, is UPI pe bhej do jaldi. Call mat karna abhi baat nahi kar sakta",
+  "normalized": "papa mera phone kharab ho gaya, ye mera naya number hai. urgent 15000 chahiye hospital ke liye, is upi pe bhej do jaldi. call mat karna abhi baat nahi kar sakta",
+  "model_text": "papa mera phone kharab ho gaya, ye mera naya number hai. urgent 00000 chahiye hospital ke liye, is upi pe bhej do jaldi. call mat karna abhi baat nahi kar sakta"
+ },
+ {
+  "input": "Dear customer your Paytm KYC has expired. Your wallet will be suspended within 24 hrs. Click to complete KYC: tinyurl.com/paytm-kyc-now",
+  "normalized": "dear customer your paytm kyc has expired. your wallet will be suspended within 24 hrs. click to complete kyc: tinyurl.com/paytm-kyc-now",
+  "model_text": "dear customer your paytm kyc has expired. your wallet will be suspended within 00 hrs. click to complete kyc: xurlx"
+ },
+ {
+  "input": "प्रिय ग्राहक, आपका बैंक खाता आज बंद कर दिया जाएगा। केवाईसी अपडेट करने के लिए इस लिंक पर क्लिक करें http://bit.ly/kyc-bank-hindi",
+  "normalized": "प्रिय ग्राहक, आपका बैंक खाता आज बंद कर दिया जाएगा। केवाईसी अपडेट करने के लिए इस लिंक पर क्लिक करें http://bit.ly/kyc-bank-hindi",
+  "model_text": "प्रिय ग्राहक, आपका बैंक खाता आज बंद कर दिया जाएगा। केवाईसी अपडेट करने के लिए इस लिंक पर क्लिक करें xurlx"
+ },
+ {
+  "input": "Vahan Parivahan: An e-challan of Rs 1,000 has been issued for your vehicle. Pay now to avoid court action. Download RTO Challan app: http://rto-echallan.co/RTO_Challan.apk",
+  "normalized": "vahan parivahan: an e-challan of rs 1,000 has been issued for your vehicle. pay now to avoid court action. download rto challan app: http://rto-echallan.co/rto_challan.apk",
+  "model_text": "vahan parivahan: an e-challan of rs 0,000 has been issued for your vehicle. pay now to avoid court action. download rto challan app: xurlx"
+ },
+ {
+  "input": "Income Tax Department: You are eligible for an income tax refund of Rs 15,490. Click here to verify your bank account details and claim: http://incometax-refund.online/claim",
+  "normalized": "income tax department: you are eligible for an income tax refund of rs 15,490. click here to verify your bank account details and claim: http://incometax-refund.online/claim",
+  "model_text": "income tax department: you are eligible for an income tax refund of rs 00,000. click here to verify your bank account details and claim: xurlx"
+ },
+ {
+  "input": "Your Indane gas connection will be disconnected today due to pending e-KYC. Call our officer on 7012345678 immediately to avoid disconnection.",
+  "normalized": "your indane gas connection will be disconnected today due to pending e-kyc. call our officer on 7012345678 immediately to avoid disconnection.",
+  "model_text": "your indane gas connection will be disconnected today due to pending e-kyc. call our officer on 0000000000 immediately to avoid disconnection."
+ },
+ {
+  "input": "Namaste, main SBI head office se bol raha hoon. Aapka ATM card block ho gaya hai. Abhi jo OTP aaya hai woh batayiye taaki hum card chalu kar sakein.",
+  "normalized": "namaste, main sbi head office se bol raha hoon. aapka atm card block ho gaya hai. abhi jo otp aaya hai woh batayiye taaki hum card chalu kar sakein.",
+  "model_text": "namaste, main sbi head office se bol raha hoon. aapka atm card block ho gaya hai. abhi jo otp aaya hai woh batayiye taaki hum card chalu kar sakein."
+ },
+ {
+  "input": "Your SBI reward points worth Rs 7,250 will expire today. Redeem now by installing SBI Rewards: https://sbi-rewardz.in/SBI_Reward.apk",
+  "normalized": "your sbi reward points worth rs 7,250 will expire today. redeem now by installing sbi rewards: https://sbi-rewardz.in/sbi_reward.apk",
+  "model_text": "your sbi reward points worth rs 0,000 will expire today. redeem now by installing sbi rewards: xurlx"
+ },
+ {
+  "input": "प्रधानमंत्री योजना के तहत आपको 5000 रुपये मिलेंगे। रजिस्ट्रेशन के लिए अपना आधार नंबर और ओटीपी इस नंबर पर व्हाट्सएप करें 9090909090",
+  "normalized": "प्रधानमंत्री योजना के तहत आपको 5000 रुपये मिलेंगे। रजिस्ट्रेशन के लिए अपना आधार नंबर और ओटीपी इस नंबर पर व्हाट्सएप करें 9090909090",
+  "model_text": "प्रधानमंत्री योजना के तहत आपको 0000 रुपये मिलेंगे। रजिस्ट्रेशन के लिए अपना आधार नंबर और ओटीपी इस नंबर पर व्हाट्सएप करें 0000000000"
+ },
+ {
+  "input": "We have recorded your video call. Pay Rs 50,000 within 2 hours or we will send it to all your contacts and family. Do not go to the police.",
+  "normalized": "we have recorded your video call. pay rs 50,000 within 2 hours or we will send it to all your contacts and family. do not go to the police.",
+  "model_text": "we have recorded your video call. pay rs 00,000 within 0 hours or we will send it to all your contacts and family. do not go to the police."
+ },
+ {
+  "input": "Congratulations, you are selected for the IPO allotment group by Sharekhan Wealth. Deposit Rs 10,000 to start and earn guaranteed daily profit. Join WhatsApp group: chat.whatsapp.com/Kx9ShareProfit",
+  "normalized": "congratulations, you are selected for the ipo allotment group by sharekhan wealth. deposit rs 10,000 to start and earn guaranteed daily profit. join whatsapp group: chat.whatsapp.com/kx9shareprofit",
+  "model_text": "congratulations, you are selected for the ipo allotment group by sharekhan wealth. deposit rs 00,000 to start and earn guaranteed daily profit. join whatsapp group: xurlx"
+ },
+ {
+  "input": "123456 is your OTP for transaction of INR 2,499.00 at AMAZON on your SBI Credit Card ending 4321. Valid for 10 mins. Do not share this OTP with anyone. - SBI Card",
+  "normalized": "123456 is your otp for transaction of inr 2,499.00 at amazon on your sbi credit card ending 4321. valid for 10 mins. do not share this otp with anyone. - sbi card",
+  "model_text": "000000 is your otp for transaction of inr 0,000.00 at amazon on your sbi credit card ending 0000. valid for 00 mins. do not share this otp with anyone. - sbi card"
+ },
+ {
+  "input": "Dear Customer, Rs.5,000.00 has been debited from account XX7890 to VPA ramesh@okicici on 05-12-26. If not done by you, call 1800-1234 to report. -HDFC Bank",
+  "normalized": "dear customer, rs.5,000.00 has been debited from account xx7890 to vpa ramesh@okicici on 05-12-26. if not done by you, call 1800-1234 to report. -hdfc bank",
+  "model_text": "dear customer, rs.0,000.00 has been debited from account xx0000 to vpa ramesh@okicici on 00-00-00. if not done by you, call 0000-0000 to report. -hdfc bank"
+ },
+ {
+  "input": "Your a/c no. XXXXXXXX4567 is credited by Rs.12,000.00 on 04-12-26 by a/c linked to mobile 9XXXXXX123 (IMPS Ref no 434512345678). -PNB",
+  "normalized": "your a/c no. xxxxxxxx4567 is credited by rs.12,000.00 on 04-12-26 by a/c linked to mobile 9xxxxxx123 (imps ref no 434512345678). -pnb",
+  "model_text": "your a/c no. xxxxxxxx0000 is credited by rs.00,000.00 on 00-00-00 by a/c linked to mobile 0xxxxxx000 (imps ref no 000000000000). -pnb"
+ },
+ {
+  "input": "Your Amazon package with Ayurvedic Hair Oil will be delivered today by 9 PM. Track your package: amazon.in/track. Delivery OTP 4821, share it only with the delivery agent at your door.",
+  "normalized": "your amazon package with ayurvedic hair oil will be delivered today by 9 pm. track your package: amazon.in/track. delivery otp 4821, share it only with the delivery agent at your door.",
+  "model_text": "your amazon package with ayurvedic hair oil will be delivered today by 0 pm. track your package: xurlx delivery otp 0000, share it only with the delivery agent at your door."
+ },
+ {
+  "input": "Your Flipkart order for Bajaj Mixer Grinder has been shipped and will be delivered by Tuesday, Dec 8. Track at flipkart.com/orders",
+  "normalized": "your flipkart order for bajaj mixer grinder has been shipped and will be delivered by tuesday, dec 8. track at flipkart.com/orders",
+  "model_text": "your flipkart order for bajaj mixer grinder has been shipped and will be delivered by tuesday, dec 0. track at xurlx"
+ },
+ {
+  "input": "Dear Consumer, your electricity bill for Nov 2026 for CA No 1234567890 is Rs 1,842.00, due date 20-12-2026. Pay online at the official website or the app. Ignore if already paid.",
+  "normalized": "dear consumer, your electricity bill for nov 2026 for ca no 1234567890 is rs 1,842.00, due date 20-12-2026. pay online at the official website or the app. ignore if already paid.",
+  "model_text": "dear consumer, your electricity bill for nov 0000 for ca no 0000000000 is rs 0,000.00, due date 00-00-0000. pay online at the official website or the app. ignore if already paid."
+ },
+ {
+  "input": "प्रिय उपभोक्ता, नवंबर 2026 का आपका बिजली बिल 1,842 रुपये है। अंतिम तिथि 20-12-2026 है। यदि भुगतान कर दिया है तो कृपया इस संदेश को अनदेखा करें।",
+  "normalized": "प्रिय उपभोक्ता, नवंबर 2026 का आपका बिजली बिल 1,842 रुपये है। अंतिम तिथि 20-12-2026 है। यदि भुगतान कर दिया है तो कृपया इस संदेश को अनदेखा करें।",
+  "model_text": "प्रिय उपभोक्ता, नवंबर 0000 का आपका बिजली बिल 0,000 रुपये है। अंतिम तिथि 00-00-0000 है। यदि भुगतान कर दिया है तो कृपया इस संदेश को अनदेखा करें।"
+ },
+ {
+  "input": "You have successfully paid Rs 250.00 to Sharma General Store via UPI. UPI Ref No 434598761234. - Google Pay",
+  "normalized": "you have successfully paid rs 250.00 to sharma general store via upi. upi ref no 434598761234. - google pay",
+  "model_text": "you have successfully paid rs 000.00 to sharma general store via upi. upi ref no 000000000000. - google pay"
+ },
+ {
+  "input": "Mummy main ghar 8 baje tak pahunch jaunga, khana mat banana aaj bahar se le aaunga",
+  "normalized": "mummy main ghar 8 baje tak pahunch jaunga, khana mat banana aaj bahar se le aaunga",
+  "model_text": "mummy main ghar 0 baje tak pahunch jaunga, khana mat banana aaj bahar se le aaunga"
+ },
+ {
+  "input": "दादी जी प्रणाम, कल रविवार को हम सब आपसे मिलने आ रहे हैं। बच्चे बहुत खुश हैं।",
+  "normalized": "दादी जी प्रणाम, कल रविवार को हम सब आपसे मिलने आ रहे हैं। बच्चे बहुत खुश हैं।",
+  "model_text": "दादी जी प्रणाम, कल रविवार को हम सब आपसे मिलने आ रहे हैं। बच्चे बहुत खुश हैं।"
+ },
+ {
+  "input": "Hi Papa, reached Pune safely. Will call you after dinner. Take your BP medicine on time.",
+  "normalized": "hi papa, reached pune safely. will call you after dinner. take your bp medicine on time.",
+  "model_text": "hi papa, reached pune safely. will call you after dinner. take your bp medicine on time."
+ },
+ {
+  "input": "PNR 4521367890, Train 12951, Dt 10-12-26, From NDLS to MMCT, Class 3A, B2 34. Chart prepared. Have a happy journey. -IRCTC",
+  "normalized": "pnr 4521367890, train 12951, dt 10-12-26, from ndls to mmct, class 3a, b2 34. chart prepared. have a happy journey. -irctc",
+  "model_text": "pnr 0000000000, train 00000, dt 00-00-00, from ndls to mmct, class 0a, b0 00. chart prepared. have a happy journey. -irctc"
+ },
+ {
+  "input": "Reminder: Your appointment with Dr. Mehta at City Care Clinic is on 9 Dec at 11:30 AM. Please bring your previous reports. To reschedule call the clinic reception.",
+  "normalized": "reminder: your appointment with dr. mehta at city care clinic is on 9 dec at 11:30 am. please bring your previous reports. to reschedule call the clinic reception.",
+  "model_text": "reminder: your appointment with dr. mehta at city care clinic is on 0 dec at 00:00 am. please bring your previous reports. to reschedule call the clinic reception."
+ },
+ {
+  "input": "OTP for login to ICICI Bank iMobile is 908172. Do not share it with anyone. ICICI Bank never asks for OTP over call or SMS.",
+  "normalized": "otp for login to icici bank imobile is 908172. do not share it with anyone. icici bank never asks for otp over call or sms.",
+  "model_text": "otp for login to icici bank imobile is 000000. do not share it with anyone. icici bank never asks for otp over call or sms."
+ },
+ {
+  "input": "Recharge of Rs 299 successful for 9XXXXXX210. Validity till 05-01-2027. Data 1.5GB/day. Thank you for using Jio.",
+  "normalized": "recharge of rs 299 successful for 9xxxxxx210. validity till 05-01-2027. data 1.5gb/day. thank you for using jio.",
+  "model_text": "recharge of rs 000 successful for 0xxxxxx000. validity till 00-00-0000. data 0.0gb/day. thank you for using jio."
+ },
+ {
+  "input": "Your Indane LPG refill booking no. 8765432 is confirmed. Cash memo generated. Delivery expected within 2 days. Please pay only the amount printed on the cash memo.",
+  "normalized": "your indane lpg refill booking no. 8765432 is confirmed. cash memo generated. delivery expected within 2 days. please pay only the amount printed on the cash memo.",
+  "model_text": "your indane lpg refill booking no. 0000000 is confirmed. cash memo generated. delivery expected within 0 days. please pay only the amount printed on the cash memo."
+ },
+ {
+  "input": "Aunty kal society mein subah 10 se 2 baje tak paani nahi aayega, tank bhar ke rakh lena",
+  "normalized": "aunty kal society mein subah 10 se 2 baje tak paani nahi aayega, tank bhar ke rakh lena",
+  "model_text": "aunty kal society mein subah 00 se 0 baje tak paani nahi aayega, tank bhar ke rakh lena"
+ },
+ {
+  "input": "Dear Pensioner, your pension for November 2026 of Rs 32,450 has been credited to your account XX3344. - SBI Pension",
+  "normalized": "dear pensioner, your pension for november 2026 of rs 32,450 has been credited to your account xx3344. - sbi pension",
+  "model_text": "dear pensioner, your pension for november 0000 of rs 00,000 has been credited to your account xx0000. - sbi pension"
+ },
+ {
+  "input": "Dear Customer, as per RBI guidelines, please update your KYC at your nearest branch with valid ID proof. Ignore if already done. Bank never asks for KYC details over phone or SMS links. -Canara Bank",
+  "normalized": "dear customer, as per rbi guidelines, please update your kyc at your nearest branch with valid id proof. ignore if already done. bank never asks for kyc details over phone or sms links. -canara bank",
+  "model_text": "dear customer, as per rbi guidelines, please update your kyc at your nearest branch with valid id proof. ignore if already done. bank never asks for kyc details over phone or sms links. -canara bank"
+ },
+ {
+  "input": "Your order from Apollo Pharmacy has been packed and will be delivered by 6 PM today. For help call the store.",
+  "normalized": "your order from apollo pharmacy has been packed and will be delivered by 6 pm today. for help call the store.",
+  "model_text": "your order from apollo pharmacy has been packed and will be delivered by 0 pm today. for help call the store."
+ },
+ {
+  "input": "आपके खाते XX4567 में 3,000 रुपये जमा किए गए हैं। उपलब्ध शेष राशि 18,250 रुपये। - बैंक ऑफ बड़ौदा",
+  "normalized": "आपके खाते xx4567 में 3,000 रुपये जमा किए गए हैं। उपलब्ध शेष राशि 18,250 रुपये। - बैंक ऑफ बड़ौदा",
+  "model_text": "आपके खाते xx0000 में 0,000 रुपये जमा किए गए हैं। उपलब्ध शेष राशि 00,000 रुपये। - बैंक ऑफ बड़ौदा"
+ },
+ {
+  "input": "Dear Parent, the school will remain closed on Monday 14 Dec due to the local election. Classes will resume on Tuesday. - Principal, DAV Public School",
+  "normalized": "dear parent, the school will remain closed on monday 14 dec due to the local election. classes will resume on tuesday. - principal, dav public school",
+  "model_text": "dear parent, the school will remain closed on monday 00 dec due to the local election. classes will resume on tuesday. - principal, dav public school"
+ },
+ {
+  "input": "Your LIC policy 123456789 premium of Rs 8,420 is due on 28-12-2026. Pay via LIC portal, app or at any LIC branch. Ignore if already paid.",
+  "normalized": "your lic policy 123456789 premium of rs 8,420 is due on 28-12-2026. pay via lic portal, app or at any lic branch. ignore if already paid.",
+  "model_text": "your lic policy 000000000 premium of rs 0,000 is due on 00-00-0000. pay via lic portal, app or at any lic branch. ignore if already paid."
+ },
+ {
+  "input": "Sharma ji kal subah walk pe chal rahe ho? 6 baje park ke gate pe milte hain",
+  "normalized": "sharma ji kal subah walk pe chal rahe ho? 6 baje park ke gate pe milte hain",
+  "model_text": "sharma ji kal subah walk pe chal rahe ho? 0 baje park ke gate pe milte hain"
+ },
+ {
+  "input": "Rahul, I paid for the movie tickets. Your share is Rs 300, please send it on GPay whenever you get time.",
+  "normalized": "rahul, i paid for the movie tickets. your share is rs 300, please send it on gpay whenever you get time.",
+  "model_text": "rahul, i paid for the movie tickets. your share is rs 000, please send it on gpay whenever you get time."
+ },
+ {
+  "input": "Your Aadhaar has been successfully updated. Update Request Number 1234/56789/01234. You can download your updated Aadhaar from the official UIDAI website after 7 days.",
+  "normalized": "your aadhaar has been successfully updated. update request number 1234/56789/01234. you can download your updated aadhaar from the official uidai website after 7 days.",
+  "model_text": "your aadhaar has been successfully updated. update request number 0000/00000/00000. you can download your updated aadhaar from the official uidai website after 0 days."
+ },
+ {
+  "input": "Dear Customer, 4417 is your OTP to add beneficiary Suresh Kumar. If you have not initiated this, please call the bank immediately. Never share OTP. -Axis Bank",
+  "normalized": "dear customer, 4417 is your otp to add beneficiary suresh kumar. if you have not initiated this, please call the bank immediately. never share otp. -axis bank",
+  "model_text": "dear customer, 0000 is your otp to add beneficiary suresh kumar. if you have not initiated this, please call the bank immediately. never share otp. -axis bank"
+ },
+ {
+  "input": "बेटा, मैंने दवाई ले ली है। तुम चिंता मत करो, शाम को वीडियो कॉल करना।",
+  "normalized": "बेटा, मैंने दवाई ले ली है। तुम चिंता मत करो, शाम को वीडियो कॉल करना।",
+  "model_text": "बेटा, मैंने दवाई ले ली है। तुम चिंता मत करो, शाम को वीडियो कॉल करना।"
+ },
+ {
+  "input": "Out for delivery: Your Swiggy Instamart order will reach you in 12 minutes. Delivery partner Ravi is on the way.",
+  "normalized": "out for delivery: your swiggy instamart order will reach you in 12 minutes. delivery partner ravi is on the way.",
+  "model_text": "out for delivery: your swiggy instamart order will reach you in 00 minutes. delivery partner ravi is on the way."
+ },
+ {
+  "input": "Big Diwali Sale at Reliance Digital! Up to 40% off on TVs and fridges. Visit your nearest store this weekend. T&C apply.",
+  "normalized": "big diwali sale at reliance digital! up to 40% off on tvs and fridges. visit your nearest store this weekend. t&c apply.",
+  "model_text": "big diwali sale at reliance digital! up to 00% off on tvs and fridges. visit your nearest store this weekend. t&c apply."
+ },
+ {
+  "input": "Aapka Paytm Wallet recharge of Rs. 1,250 successful. Transaction ID: TXN9M3L4K7. Thank you!",
+  "normalized": "aapka paytm wallet recharge of rs. 1,250 successful. transaction id: txn9melak7. thank you!",
+  "model_text": "aapka paytm wallet recharge of rs. 0,000 successful. transaction id: txn0melak0. thank you!"
+ },
+ {
+  "input": "Prize Alert! Aapka mobile number 9876543214 ko Rs. 75,000 mil sakta hai. Quick verification required. Reply with OTP 759384.",
+  "normalized": "prize alert! aapka mobile number 9876543214 ko rs. 75,000 mil sakta hai. quick verification required. reply with otp 759384.",
+  "model_text": "prize alert! aapka mobile number 0000000000 ko rs. 00,000 mil sakta hai. quick verification required. reply with otp 000000."
+ },
+ {
+  "input": "Bank of Baroda: Aaple KYC verification pendings ahet. Reference ID: BOB849204. Kripya branch madhe japun aple papers verify karun ghya, thank you.",
+  "normalized": "bank of baroda: aaple kyc verification pendings ahet. reference id: bob849204. kripya branch madhe japun aple papers verify karun ghya, thank you.",
+  "model_text": "bank of baroda: aaple kyc verification pendings ahet. reference id: bob000000. kripya branch madhe japun aple papers verify karun ghya, thank you."
+ },
+ {
+  "input": "Dear Customer, your SIM card number has won Rs 25,00,000 in Kaun Banega Crorepati lucky draw 2024. To claim your lottery amount, call our head office manager Mr. Sharma immediately on 9437281056.",
+  "normalized": "dear customer, your sim card number has won rs 25,00,000 in kaun banega crorepati lucky draw 2024. to claim your lottery amount, call our head office manager mr. sharma immediately on 9437281056.",
+  "model_text": "dear customer, your sim card number has won rs 00,00,000 in kaun banega crorepati lucky draw 0000. to claim your lottery amount, call our head office manager mr. sharma immediately on 0000000000."
+ },
+ {
+  "input": "Are mi kal flipkart var sale baghat hoto, kharach chan deals aahet ani mala ek free gift pan milalay.",
+  "normalized": "are mi kal flipkart var sale baghat hoto, kharach chan deals aahet ani mala ek free gift pan milalay.",
+  "model_text": "are mi kal flipkart var sale baghat hoto, kharach chan deals aahet ani mala ek free gift pan milalay."
+ },
+ {
+  "input": "⚡️ Hello! This is your DISCOM notice: scheduled maintenance on 15th June from 02:00‑04:00 hrs in your area. Expect brief power outage. Sorry for inconvenience. 😊",
+  "normalized": "⚡️ hello! this is your discom notice: scheduled maintenance on 15th june from 02:00‑04:00 hrs in your area. expect brief power outage. sorry for inconvenience. 😊",
+  "model_text": "⚡️ hello! this is your discom notice: scheduled maintenance on 00th june from 00:00‑00:00 hrs in your area. expect brief power outage. sorry for inconvenience. 😊"
+ },
+ {
+  "input": "Delivery alert: FedEx parcel (Tracking No: 7K3P9L) will be delivered by 6 PM. Please be present to receive.",
+  "normalized": "delivery alert: fedex parcel (tracking no: 7kep9l) will be delivered by 6 pm. please be present to receive.",
+  "model_text": "delivery alert: fedex parcel (tracking no: 0kep0l) will be delivered by 0 pm. please be present to receive."
+ },
+ {
+  "input": "Bank alert: suspicious login attempt. Verify your identity with OTP 745312 at https://auth.mybank.co/verify.",
+  "normalized": "bank alert: suspicious login attempt. verify your identity with otp 745312 at https://auth.mybank.co/verify.",
+  "model_text": "bank alert: suspicious login attempt. verify your identity with otp 000000 at xurlx"
+ },
+ {
+  "input": "Bad credit score unna parledu. Mana instant loan app lo documents lekunda Rs 65,000 varaku instant approval vasthundi. Idi chudandi: https://instantcash-india.net/ref99",
+  "normalized": "bad credit score unna parledu. mana instant loan app lo documents lekunda rs 65,000 varaku instant approval vasthundi. idi chudandi: https://instantcash-india.net/ref99",
+  "model_text": "bad credit score unna parledu. mana instant loan app lo documents lekunda rs 00,000 varaku instant approval vasthundi. idi chudandi: xurlx"
+ },
+ {
+  "input": "Arre endi idi, PhonePe lo friend ki money pampithe scratch card lo 25 rupees vachai. Chala rojulaki edaina manchi item tagilindi.",
+  "normalized": "arre endi idi, phonepe lo friend ki money pampithe scratch card lo 25 rupees vachai. chala rojulaki edaina manchi item tagilindi.",
+  "model_text": "arre endi idi, phonepe lo friend ki money pampithe scratch card lo 00 rupees vachai. chala rojulaki edaina manchi item tagilindi."
+ },
+ {
+  "input": "Hello, aapka delivery failed ho gaya hai. Reference ID: X7Z9P2M. Abhi payment karein 799 INR via https://securepay.co/invoice/9FJ7",
+  "normalized": "hello, aapka delivery failed ho gaya hai. reference id: x7z9p2m. abhi payment karein 799 inr via https://securepay.co/invoice/9fj7",
+  "model_text": "hello, aapka delivery failed ho gaya hai. reference id: x0z0p0m. abhi payment karein 000 inr via xurlx"
+ },
+ {
+  "input": "🚨 EMI ALERT: आपका बैंकेस लोन ₹12,500 का भुगतान आज 6 बजे तक बकाया है। तुरंत भुगतान करें ताकि कोई लेट फीस न लगें।",
+  "normalized": "🚨 emi alert: आपका बैंकेस लोन ₹12,500 का भुगतान आज 6 बजे तक बकाया है। तुरंत भुगतान करें ताकि कोई लेट फीस न लगें।",
+  "model_text": "🚨 emi alert: आपका बैंकेस लोन ₹00,000 का भुगतान आज 0 बजे तक बकाया है। तुरंत भुगतान करें ताकि कोई लेट फीस न लगें।"
+ },
+ {
+  "input": "PNB update: Aapka KYC verification process successfully complete ho gaya hai. Aapke account par ab sabhi banking services active hain. Regards, Team PNB.",
+  "normalized": "pnb update: aapka kyc verification process successfully complete ho gaya hai. aapke account par ab sabhi banking services active hain. regards, team pnb.",
+  "model_text": "pnb update: aapka kyc verification process successfully complete ho gaya hai. aapke account par ab sabhi banking services active hain. regards, team pnb."
+ },
+ {
+  "input": "Hello, this is Neha from Amazon India hiring. Your onboarding documents are ready. Please upload the signed offer letter via the portal by 04-Oct. Thanks!",
+  "normalized": "hello, this is neha from amazon india hiring. your onboarding documents are ready. please upload the signed offer letter via the portal by 04-oct. thanks!",
+  "model_text": "hello, this is neha from amazon india hiring. your onboarding documents are ready. please upload the signed offer letter via the portal by 00-oct. thanks!"
+ },
+ {
+  "input": "Namaste! Aapka pre-approved loan ₹85,000 abhi aapke registered mobile par mil sakta hai. Sirf Rs. 1,299 processing fee pay karen aur instant approval ke liye loan app install karen. Link: https://quickcash.in/app?ref=Z9X3K",
+  "normalized": "namaste! aapka pre-approved loan ₹85,000 abhi aapke registered mobile par mil sakta hai. sirf rs. 1,299 processing fee pay karen aur instant approval ke liye loan app install karen. link: https://quickcash.in/app?ref=z9xek",
+  "model_text": "namaste! aapka pre-approved loan ₹00,000 abhi aapke registered mobile par mil sakta hai. sirf rs. 0,000 processing fee pay karen aur instant approval ke liye loan app install karen. link: xurlx"
+ },
+ {
+  "input": "सावधान! आपका ICICI Bank account block होने जा रहा है क्योंकि आपका Aadhaar card link नहीं है। तुरंत official portal पर जा कर details update करें वरना penalty लगेगी।",
+  "normalized": "सावधान! आपका icici bank account block होने जा रहा है क्योंकि आपका aadhaar card link नहीं है। तुरंत official portal पर जा कर details update करें वरना penalty लगेगी।",
+  "model_text": "सावधान! आपका icici bank account block होने जा रहा है क्योंकि आपका aadhaar card link नहीं है। तुरंत official portal पर जा कर details update करें वरना penalty लगेगी।"
+ },
+ {
+  "input": "Paytm urgent alert! Ungal KYC innum pending-la irukku. Indha message vantha udane link-la details fill pannunga, illana account 24 hours-la close aagum: https://paytm-kyc-verify.in/user",
+  "normalized": "paytm urgent alert! ungal kyc innum pending-la irukku. indha message vantha udane link-la details fill pannunga, illana account 24 hours-la close aagum: https://paytm-kyc-verify.in/user",
+  "model_text": "paytm urgent alert! ungal kyc innum pending-la irukku. indha message vantha udane link-la details fill pannunga, illana account 00 hours-la close aagum: xurlx"
+ },
+ {
+  "input": "Namaskar, aaple parcel delivery fail zale ahe karan recipient available navhta. Reschedule sathi Rs 28 bharun details verify kara.",
+  "normalized": "namaskar, aaple parcel delivery fail zale ahe karan recipient available navhta. reschedule sathi rs 28 bharun details verify kara.",
+  "model_text": "namaskar, aaple parcel delivery fail zale ahe karan recipient available navhta. reschedule sathi rs 00 bharun details verify kara."
+ },
+ {
+  "input": "Your Amazon.in order #A1B2C3D4 confirmed! ₹5,799 का भुगतान हुआ। डिलीवरी अनुमान 3-4 दिन। धन्यवाद!",
+  "normalized": "your amazon.in order #aib2ced4 confirmed! ₹5,799 का भुगतान हुआ। डिलीवरी अनुमान 3-4 दिन। धन्यवाद!",
+  "model_text": "your xurlx order #aib0ced0 confirmed! ₹0,000 का भुगतान हुआ। डिलीवरी अनुमान 0-0 दिन। धन्यवाद!"
+ },
+ {
+  "input": "Urgent update: unga Federal Bank loan accountku pre-approved top-up offer ready ah iruku, zero processing fee. Details ku https://www.federalbank.co.in visit pannunga.",
+  "normalized": "urgent update: unga federal bank loan accountku pre-approved top-up offer ready ah iruku, zero processing fee. details ku https://www.federalbank.co.in visit pannunga.",
+  "model_text": "urgent update: unga federal bank loan accountku pre-approved top-up offer ready ah iruku, zero processing fee. details ku xurlx visit pannunga."
+ },
+ {
+  "input": "Happy Diwali! 🎆✨ Sabko shubhkamnayein, safe raho aur mithai ka maza lo.",
+  "normalized": "happy diwali! 🎆✨ sabko shubhkamnayein, safe raho aur mithai ka maza lo.",
+  "model_text": "happy diwali! 🎆✨ sabko shubhkamnayein, safe raho aur mithai ka maza lo."
+ },
+ {
+  "input": "Welcome aboard! We look forward to having you in our team. Your employee ID is EMP-4521. Feel free to reach out for any assistance.",
+  "normalized": "welcome aboard! we look forward to having you in our team. your employee id is emp-4521. feel free to reach out for any assistance.",
+  "model_text": "welcome aboard! we look forward to having you in our team. your employee id is emp-0000. feel free to reach out for any assistance."
+ },
+ {
+  "input": "Axis Bank Update: Aapka Rs 22,400 ka auto debit EMI success ho gaya hai for loan account 8492. Available balance is sufficient. Thank you for banking with us.",
+  "normalized": "axis bank update: aapka rs 22,400 ka auto debit emi success ho gaya hai for loan account 8492. available balance is sufficient. thank you for banking with us.",
+  "model_text": "axis bank update: aapka rs 00,000 ka auto debit emi success ho gaya hai for loan account 0000. available balance is sufficient. thank you for banking with us."
+ },
+ {
+  "input": "Attention! Aapka power supply band ho sakti hai. Rs.2,050 due. Install 'PowerPay' app now: http://app-pay.in/ab12cd",
+  "normalized": "attention! aapka power supply band ho sakti hai. rs.2,050 due. install 'powerpay' app now: http://app-pay.in/ab12cd",
+  "model_text": "attention! aapka power supply band ho sakti hai. rs.0,000 due. install 'powerpay' app now: xurlx"
+ },
+ {
+  "input": "Alert: HDFC netbanking block zali ahe. Unblock karnyastava ha message click kara ani OTP verify kara fast cutt.ly/HDFC-Secure-Login",
+  "normalized": "alert: hdfc netbanking block zali ahe. unblock karnyastava ha message click kara ani otp verify kara fast cutt.ly/hdfc-secure-login",
+  "model_text": "alert: hdfc netbanking block zali ahe. unblock karnyastava ha message click kara ani otp verify kara fast xurlx"
+ },
+ {
+  "input": "Aaplyala Reliance Smart madhun shopping kelabaddal 150 rupaye cashback milala aahe, to aapan pude vapru shakta.",
+  "normalized": "aaplyala reliance smart madhun shopping kelabaddal 150 rupaye cashback milala aahe, to aapan pude vapru shakta.",
+  "model_text": "aaplyala reliance smart madhun shopping kelabaddal 000 rupaye cashback milala aahe, to aapan pude vapru shakta."
+ },
+ {
+  "input": "URGENT ALERT: Your HDFC Bank netbanking access is suspended today as per RBI guidelines. Complete Aadhaar re-KYC instantly at https://hdfc-netsecure.cc or your account will be permanently closed.",
+  "normalized": "urgent alert: your hdfc bank netbanking access is suspended today as per rbi guidelines. complete aadhaar re-kyc instantly at https://hdfc-netsecure.cc or your account will be permanently closed.",
+  "model_text": "urgent alert: your hdfc bank netbanking access is suspended today as per rbi guidelines. complete aadhaar re-kyc instantly at xurlx or your account will be permanently closed."
+ },
+ {
+  "input": "Namaskar, apnar CESC bill generate hoyeche. Amar barir meter reading no 78241 ar bill ammount 1675 taka. kindly due date er modhye diye deben.",
+  "normalized": "namaskar, apnar cesc bill generate hoyeche. amar barir meter reading no 78241 ar bill ammount 1675 taka. kindly due date er modhye diye deben.",
+  "model_text": "namaskar, apnar cesc bill generate hoyeche. amar barir meter reading no 00000 ar bill ammount 0000 taka. kindly due date er modhye diye deben."
+ },
+ {
+  "input": "प्रिय ग्राहक, आपका Amazon Order #A1B2C3D4E5 का डिलिवरी बॉय आज शाम 6‑7 बजे आपके पते पर पहुँचेगा। डिलीवरी के लिए OTP 834921 है। धन्यवाद!",
+  "normalized": "प्रिय ग्राहक, आपका amazon order #aib2cedae5 का डिलिवरी बॉय आज शाम 6‑7 बजे आपके पते पर पहुँचेगा। डिलीवरी के लिए otp 834921 है। धन्यवाद!",
+  "model_text": "प्रिय ग्राहक, आपका amazon order #aib0cedae0 का डिलिवरी बॉय आज शाम 0‑0 बजे आपके पते पर पहुँचेगा। डिलीवरी के लिए otp 000000 है। धन्यवाद!"
+ },
+ {
+  "input": "Bijli vibhag ki taraf se suchna di jaati hai ki aapka light bill over due hai. Aaj raat connection kaat diya jayega. Please is link par click karke payment clear karein http://bijli-bill-quickpay.net/update",
+  "normalized": "bijli vibhag ki taraf se suchna di jaati hai ki aapka light bill over due hai. aaj raat connection kaat diya jayega. please is link par click karke payment clear karein http://bijli-bill-quickpay.net/update",
+  "model_text": "bijli vibhag ki taraf se suchna di jaati hai ki aapka light bill over due hai. aaj raat connection kaat diya jayega. please is link par click karke payment clear karein xurlx"
+ },
+ {
+  "input": "Babu, mee phone lo Axis Bank account ki sambandinchi KYC avvaledu ani bank nundi message ochindi. Mee account block avvakudadu ante konchem ee link lo chusi details pampandi: http://axis-net-kyc.info",
+  "normalized": "babu, mee phone lo axis bank account ki sambandinchi kyc avvaledu ani bank nundi message ochindi. mee account block avvakudadu ante konchem ee link lo chusi details pampandi: http://axis-net-kyc.info",
+  "model_text": "babu, mee phone lo axis bank account ki sambandinchi kyc avvaledu ani bank nundi message ochindi. mee account block avvakudadu ante konchem ee link lo chusi details pampandi: xurlx"
+ },
+ {
+  "input": "Quick! ₹2,450 due. Pay now at https://quickpay.in/8k9l0 or call 7685432190. Failure to pay will cut your supply.",
+  "normalized": "quick! ₹2,450 due. pay now at https://quickpay.in/8k9l0 or call 7685432190. failure to pay will cut your supply.",
+  "model_text": "quick! ₹0,000 due. pay now at xurlx or call 0000000000. failure to pay will cut your supply."
+ },
+ {
+  "input": "सुनो भाई, आपका KBC lottery में 85 लाख रुपये का इनाम आया है। जल्दी से WhatsApp पर +91 9437258106 नंबर पर कॉल करो वरना यह पैसा किसी और को मिल जाएगा।",
+  "normalized": "सुनो भाई, आपका kbc lottery में 85 लाख रुपये का इनाम आया है। जल्दी से whatsapp पर +91 9437258106 नंबर पर कॉल करो वरना यह पैसा किसी और को मिल जाएगा।",
+  "model_text": "सुनो भाई, आपका kbc lottery में 00 लाख रुपये का इनाम आया है। जल्दी से whatsapp पर +00 0000000000 नंबर पर कॉल करो वरना यह पैसा किसी और को मिल जाएगा।"
+ },
+ {
+  "input": "⚡️Alert: Debit of INR 1,199 from your SBI card *****3210 at Amazon.in. Transaction ID: TXN9F7K2. For details visit https://www.amazon.in/orders",
+  "normalized": "⚡️alert: debit of inr 1,199 from your sbi card *****3210 at amazon.in. transaction id: txn9f7k2. for details visit https://www.amazon.in/orders",
+  "model_text": "⚡️alert: debit of inr 0,000 from your sbi card *****0000 at xurlx . transaction id: txn0f0k0. for details visit xurlx"
+ },
+ {
+  "input": "Dear customer, State Bank lottery loru nundi meeku 50 lakhs tagilindi. Processing fee kindha 4500 rupees pay chesi money teesukondi",
+  "normalized": "dear customer, state bank lottery loru nundi meeku 50 lakhs tagilindi. processing fee kindha 4500 rupees pay chesi money teesukondi",
+  "model_text": "dear customer, state bank lottery loru nundi meeku 00 lakhs tagilindi. processing fee kindha 0000 rupees pay chesi money teesukondi"
+ },
+ {
+  "input": "अरे सुन, HCL Technologies में walk-in drive है कल Sector 62 Noida में। सुबह 10 बजे पहुँच जाना, HR का नाम Neha है। Resume की 2 copies ले लेना साथ में।",
+  "normalized": "अरे सुन, hcl technologies में walk-in drive है कल sector 62 noida में। सुबह 10 बजे पहुँच जाना, hr का नाम neha है। resume की 2 copies ले लेना साथ में।",
+  "model_text": "अरे सुन, hcl technologies में walk-in drive है कल sector 00 noida में। सुबह 00 बजे पहुँच जाना, hr का नाम neha है। resume की 0 copies ले लेना साथ में।"
+ },
+ {
+  "input": "Namaskar, apnar Punjab National Bank account teke 24,500 taka kete geche. Ei transaction ti cancel korar jonno apnar mobile e asa OTP gulo amake bolun.",
+  "normalized": "namaskar, apnar punjab national bank account teke 24,500 taka kete geche. ei transaction ti cancel korar jonno apnar mobile e asa otp gulo amake bolun.",
+  "model_text": "namaskar, apnar punjab national bank account teke 00,000 taka kete geche. ei transaction ti cancel korar jonno apnar mobile e asa otp gulo amake bolun."
+ },
+ {
+  "input": "Dear user, aapka account block ho jayega agar abhi action nahi liya. Immediate payment ₹750 to 8965432107. Visit https://securelink.in/pay now!",
+  "normalized": "dear user, aapka account block ho jayega agar abhi action nahi liya. immediate payment ₹750 to 8965432107. visit https://securelink.in/pay now!",
+  "model_text": "dear user, aapka account block ho jayega agar abhi action nahi liya. immediate payment ₹000 to 0000000000. visit xurlx now!"
+ },
+ {
+  "input": "Baapre, kal e apnar Bajaj Finserv EMI due aache! Joldi net banking login kore payment kore din nahole charge lege jabe.",
+  "normalized": "baapre, kal e apnar bajaj finserv emi due aache! joldi net banking login kore payment kore din nahole charge lege jabe.",
+  "model_text": "baapre, kal e apnar bajaj finserv emi due aache! joldi net banking login kore payment kore din nahole charge lege jabe."
+ },
+ {
+  "input": "प्रिय उम्मीदवार, आपका interview Infosys में HR round के लिए schedule किया गया है। कृपया अपने साथ updated resume और original identity proof जरूर रखें।",
+  "normalized": "प्रिय उम्मीदवार, आपका interview infosys में hr round के लिए schedule किया गया है। कृपया अपने साथ updated resume और original identity proof जरूर रखें।",
+  "model_text": "प्रिय उम्मीदवार, आपका interview infosys में hr round के लिए schedule किया गया है। कृपया अपने साथ updated resume और original identity proof जरूर रखें।"
+ },
+ {
+  "input": "Hello! Scheduled maintenance on 22-May between 02:00-04:00 hrs in your area. Power may be temporarily disrupted. – BSES",
+  "normalized": "hello! scheduled maintenance on 22-may between 02:00-04:00 hrs in your area. power may be temporarily disrupted. – bses",
+  "model_text": "hello! scheduled maintenance on 00-may between 00:00-00:00 hrs in your area. power may be temporarily disrupted. – bses"
+ },
+ {
+  "input": "IDFC FIRST Bank: Dear user, your monthly loan installment of Rs 6720 has been cleared. Current outstanding balance is Rs 142800.",
+  "normalized": "idfc first bank: dear user, your monthly loan installment of rs 6720 has been cleared. current outstanding balance is rs 142800.",
+  "model_text": "idfc first bank: dear user, your monthly loan installment of rs 0000 has been cleared. current outstanding balance is rs 000000."
+ },
+ {
+  "input": "Earn 5000 daily just by liking Instagram reels and posts. No skills needed. First payment will be released after activation fee of Rs 299. WhatsApp par ping karo: https://bit.ly/insta-task-india",
+  "normalized": "earn 5000 daily just by liking instagram reels and posts. no skills needed. first payment will be released after activation fee of rs 299. whatsapp par ping karo: https://bit.ly/insta-task-india",
+  "model_text": "earn 0000 daily just by liking instagram reels and posts. no skills needed. first payment will be released after activation fee of rs 000. whatsapp par ping karo: xurlx"
+ },
+ {
+  "input": "Booking Confirmed: Your table for 4 at Mainland China is reserved for tonight at 8:30 PM. Ref ID: 749281",
+  "normalized": "booking confirmed: your table for 4 at mainland china is reserved for tonight at 8:30 pm. ref id: 749281",
+  "model_text": "booking confirmed: your table for 0 at mainland china is reserved for tonight at 0:00 pm. ref id: 000000"
+ },
+ {
+  "input": "Urgent KYC reminder! Kotak Mahindra Bank: Aaple aadhar details update karne ani verification sathi kripya branch la visit kara. 📱 Official app madhe suddha ha option available ahe.",
+  "normalized": "urgent kyc reminder! kotak mahindra bank: aaple aadhar details update karne ani verification sathi kripya branch la visit kara. 📱 official app madhe suddha ha option available ahe.",
+  "model_text": "urgent kyc reminder! kotak mahindra bank: aaple aadhar details update karne ani verification sathi kripya branch la visit kara. 📱 official app madhe suddha ha option available ahe."
+ },
+ {
+  "input": "Dear Customer, your SBI account KYC is due for periodic updation. Please visit your nearest SBI branch with original PAN and Aadhaar to avoid service restriction. -State Bank of India",
+  "normalized": "dear customer, your sbi account kyc is due for periodic updation. please visit your nearest sbi branch with original pan and aadhaar to avoid service restriction. -state bank of india",
+  "model_text": "dear customer, your sbi account kyc is due for periodic updation. please visit your nearest sbi branch with original pan and aadhaar to avoid service restriction. -state bank of india"
+ },
+ {
+  "input": "Hi sir, ami apnake offer letter er follow-up er jonno call korechilam. Apni ki decision nicchen seta kindly ajker modhye amader mail kore janaben ki?",
+  "normalized": "hi sir, ami apnake offer letter er follow-up er jonno call korechilam. apni ki decision nicchen seta kindly ajker modhye amader mail kore janaben ki?",
+  "model_text": "hi sir, ami apnake offer letter er follow-up er jonno call korechilam. apni ki decision nicchen seta kindly ajker modhye amader mail kore janaben ki?"
+ },
+ {
+  "input": "Hey Mom, kal shaam 6 baje hum dinner ke liye mil rahe hain, please aajka khana ready rakhna.",
+  "normalized": "hey mom, kal shaam 6 baje hum dinner ke liye mil rahe hain, please aajka khana ready rakhna.",
+  "model_text": "hey mom, kal shaam 0 baje hum dinner ke liye mil rahe hain, please aajka khana ready rakhna."
+ },
+ {
+  "input": "आपका Amazon Pay लोन EMI ₹3,250.00 आज 10:30 बजे डेबिट हुआ। विवरण देखें: https://www.amazon.in/gp/youraccount",
+  "normalized": "आपका amazon pay लोन emi ₹3,250.00 आज 10:30 बजे डेबिट हुआ। विवरण देखें: https://www.amazon.in/gp/youraccount",
+  "model_text": "आपका amazon pay लोन emi ₹0,000.00 आज 00:00 बजे डेबिट हुआ। विवरण देखें: xurlx"
+ },
+ {
+  "input": "Bluedart courier alert! Aapka item delivery failed ho gaya hai kyunki receiver unavailable tha. Re-schedule karne aur 15 rupees charge pay karne ke liye is link par click karo: https://bluedart-quick-ship.net",
+  "normalized": "bluedart courier alert! aapka item delivery failed ho gaya hai kyunki receiver unavailable tha. re-schedule karne aur 15 rupees charge pay karne ke liye is link par click karo: https://bluedart-quick-ship.net",
+  "model_text": "bluedart courier alert! aapka item delivery failed ho gaya hai kyunki receiver unavailable tha. re-schedule karne aur 00 rupees charge pay karne ke liye is link par click karo: xurlx"
+ },
+ {
+  "input": "प्रिय ग्राहक, आपका SBI account KYC update process pending है। कृपया अपने नजदीकी branch में जाकर document submit करें या official SBI YONO app use करें।",
+  "normalized": "प्रिय ग्राहक, आपका sbi account kyc update process pending है। कृपया अपने नजदीकी branch में जाकर document submit करें या official sbi yono app use करें।",
+  "model_text": "प्रिय ग्राहक, आपका sbi account kyc update process pending है। कृपया अपने नजदीकी branch में जाकर document submit करें या official sbi yono app use करें।"
+ },
+ {
+  "input": "⚡️Your power supply is at risk! Pay Rs.2,199 by 8 PM to avoid cut. Use app ID 845721. No action = no light.⚡️",
+  "normalized": "⚡️your power supply is at risk! pay rs.2,199 by 8 pm to avoid cut. use app id 845721. no action = no light.⚡️",
+  "model_text": "⚡️your power supply is at risk! pay rs.0,000 by 0 pm to avoid cut. use app id 000000. no action = no light.⚡️"
+ },
+ {
+  "input": "Attention: aapka payment Rs. 5,120.00 successfully received on 02-Jun. Receipt No: 8H5J2K6L. Thank you for timely payment!",
+  "normalized": "attention: aapka payment rs. 5,120.00 successfully received on 02-jun. receipt no: 8hsj2k6l. thank you for timely payment!",
+  "model_text": "attention: aapka payment rs. 0,000.00 successfully received on 00-jun. receipt no: 0hsj0k0l. thank you for timely payment!"
+ },
+ {
+  "input": "Good day, your West Bengal State Electricity Board account 6392748190 has a pending amount of Rs. 2,980. Please clear by 10-Nov to avoid penalty.",
+  "normalized": "good day, your west bengal state electricity board account 6392748190 has a pending amount of rs. 2,980. please clear by 10-nov to avoid penalty.",
+  "model_text": "good day, your west bengal state electricity board account 0000000000 has a pending amount of rs. 0,000. please clear by 00-nov to avoid penalty."
+ },
+ {
+  "input": "KBC Winner! Aap jeet gaye ₹3,75,000. Claim karne ke liye aapko Rs. 2,500 processing fee transfer karni hogi. Bank: Axis, IFSC: AXIS0001234, A/C: 6034567890. Dhanyavaad!",
+  "normalized": "kbc winner! aap jeet gaye ₹3,75,000. claim karne ke liye aapko rs. 2,500 processing fee transfer karni hogi. bank: axis, ifsc: axis0001234, a/c: 6034567890. dhanyavaad!",
+  "model_text": "kbc winner! aap jeet gaye ₹0,00,000. claim karne ke liye aapko rs. 0,000 processing fee transfer karni hogi. bank: axis, ifsc: axis0000000, a/c: 0000000000. dhanyavaad!"
+ },
+ {
+  "input": "Dear Customer, ungaloda HDFC bank account-ku annual KYC update panna vendirukku. Indha masam kadaisiyaana thethiku munnadi ungaloda arukil ulla branch-ku thevaiyana document-oda visit pannungal, illa na official app use pannunga.",
+  "normalized": "dear customer, ungaloda hdfc bank account-ku annual kyc update panna vendirukku. indha masam kadaisiyaana thethiku munnadi ungaloda arukil ulla branch-ku thevaiyana document-oda visit pannungal, illa na official app use pannunga.",
+  "model_text": "dear customer, ungaloda hdfc bank account-ku annual kyc update panna vendirukku. indha masam kadaisiyaana thethiku munnadi ungaloda arukil ulla branch-ku thevaiyana document-oda visit pannungal, illa na official app use pannunga."
+ },
+ {
+  "input": "Alert! Apnar Bank of Baroda account a byabostha neoar age Pan card link korun, nahole penalty lagbe. Immediate action required.",
+  "normalized": "alert! apnar bank of baroda account a byabostha neoar age pan card link korun, nahole penalty lagbe. immediate action required.",
+  "model_text": "alert! apnar bank of baroda account a byabostha neoar age pan card link korun, nahole penalty lagbe. immediate action required."
+ },
+ {
+  "input": "Hey! u won Rs.5,20,000 in our lottery. Plz send Rs.2500 fee to account 8420-5719-66 and give ur bank deets. Thx!",
+  "normalized": "hey! u won rs.5,20,000 in our lottery. plz send rs.2500 fee to account 8420-5719-66 and give ur bank deets. thx!",
+  "model_text": "hey! u won rs.0,00,000 in our lottery. plz send rs.0000 fee to account 0000-0000-00 and give ur bank deets. thx!"
+ },
+ {
+  "input": "Parcel dispatched! Order ID: 9KJ4L2M5. Delivery by tomorrow.",
+  "normalized": "parcel dispatched! order id: 9kjal2m5. delivery by tomorrow.",
+  "model_text": "parcel dispatched! order id: 0kjal0m0. delivery by tomorrow."
+ },
+ {
+  "input": "Dear applicant, apni ki agami kal tech support executive role er jonno interview dile comfortable hoben? Tomar resume khub bhalo legeche, tai ami apnake ekti slot assign korchi.",
+  "normalized": "dear applicant, apni ki agami kal tech support executive role er jonno interview dile comfortable hoben? tomar resume khub bhalo legeche, tai ami apnake ekti slot assign korchi.",
+  "model_text": "dear applicant, apni ki agami kal tech support executive role er jonno interview dile comfortable hoben? tomar resume khub bhalo legeche, tai ami apnake ekti slot assign korchi."
+ }
+]
