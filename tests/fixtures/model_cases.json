@@ -1,0 +1,554 @@
+[
+ {
+  "input": "",
+  "probability": 0.0012405274462858112
+ },
+ {
+  "input": "   Hello   WORLD  ",
+  "probability": 0.009419611326242845
+ },
+ {
+  "input": "Your acc0unt is b1ocked, upd4te n0w",
+  "probability": 0.17898378334712706
+ },
+ {
+  "input": "OTP 123456 do not share",
+  "probability": 0.8552333212449317
+ },
+ {
+  "input": "प्रिय ग्राहक, आपका खाता ०५ दिन में बंद",
+  "probability": 0.10434289938153622
+ },
+ {
+  "input": "Zero​width‌join‍text﻿",
+  "probability": 0.04160283310419518
+ },
+ {
+  "input": "tabs\tand\nnewlines\r\nhere",
+  "probability": 0.04089542254332552
+ },
+ {
+  "input": "non breaking space",
+  "probability": 0.004102623579815888
+ },
+ {
+  "input": "Click http://sbi-kyc.xyz/a?b=1 now",
+  "probability": 0.9965765556735797
+ },
+ {
+  "input": "visit bit.ly/abc123 or www.Example.com/x",
+  "probability": 0.6589573278289359
+ },
+ {
+  "input": "Pay at amazon.in/track today",
+  "probability": 0.9672106903874519
+ },
+ {
+  "input": "Ünïcödé ÀÇÇÉNTS",
+  "probability": 0.0005936794361125353
+ },
+ {
+  "input": "é composed",
+  "probability": 0.0023173234646778978
+ },
+ {
+  "input": "emoji 😀 test 🎉 ok",
+  "probability": 0.0011200029561184558
+ },
+ {
+  "input": "KBC ₹25,00,000 jeeto!!!",
+  "probability": 0.9867513510495106
+ },
+ {
+  "input": "UPI PIN daalo aur paise pao",
+  "probability": 0.036336048182421574
+ },
+ {
+  "input": "rs.500 a/c xx1234",
+  "probability": 0.34911646504733407
+ },
+ {
+  "input": "İstanbul",
+  "probability": 0.0016357250158020198
+ },
+ {
+  "input": "Dear SBI customer, your YONO account will be blocked today due to pending KYC. Update PAN immediately: http://sbi-kyc-update.xyz/login",
+  "probability": 0.9957490191443493
+ },
+ {
+  "input": "Dear Consumer, your electricity power will be disconnected tonight at 9.30 PM because your previous month bill was not updated. Please immediately contact our electricity officer 7894561230. Thank you",
+  "probability": 0.9596498600787035
+ },
+ {
+  "input": "Priya grahak aapka bijli connection aaj raat 9:30 baje kaat diya jayega kyunki pichle mahine ka bill update nahi hua. Turant bijli adhikari se sampark karein 8123456790",
+  "probability": 0.9556199649952858
+ },
+ {
+  "input": "प्रिय उपभोक्ता, आपका बिजली कनेक्शन आज रात 9:30 बजे काट दिया जाएगा। पिछले महीने का बिल अपडेट नहीं हुआ है। तुरंत बिजली अधिकारी से संपर्क करें 9123456780",
+  "probability": 0.9703851433110358
+ },
+ {
+  "input": "Congratulations! You have received a cashback of Rs 2,500 from PhonePe. To receive the amount in your account, approve the request and enter your UPI PIN.",
+  "probability": 0.3111734976117134
+ },
+ {
+  "input": "Sir maine galti se aapko 5000 bhej diye. Maine aapko request bheji hai, please accept karke apna UPI PIN daal dijiye, paise wapas aa jayenge",
+  "probability": 0.7708505307708003
+ },
+ {
+  "input": "KBC LOTTERY: Your mobile number has won Rs 25,00,000 in the Kaun Banega Crorepati lucky draw. To claim your prize contact Rana Pratap on WhatsApp 9871234560. Pay processing fee Rs 12,500.",
+  "probability": 0.9999909390296695
+ },
+ {
+  "input": "बधाई हो! आपने 25 लाख रुपये की लॉटरी जीती है। इनाम पाने के लिए 15000 रुपये प्रोसेसिंग फीस जमा करें और इस नंबर पर कॉल करें 9988776655",
+  "probability": 0.9497888975303398
+ },
+ {
+  "input": "India Post: Your parcel is held at our warehouse due to incomplete address. Update your address within 24 hours or it will be returned: https://indiapost-redelivery.top/in",
+  "probability": 0.993949746788095
+ },
+ {
+  "input": "This is FedEx. A parcel in your name to Taiwan has been seized by customs. It contains 5 passports and 200 grams of MDMA. Press 1 to talk to our officer or your Aadhaar will be linked to the case.",
+  "probability": 0.990926873086776
+ },
+ {
+  "input": "Main Mumbai Cyber Crime se bol raha hoon. Aapke Aadhaar se money laundering case register hua hai. Aap digital arrest mein hain, video call cut mat kijiye aur kisi ko mat batana.",
+  "probability": 0.5486126317098335
+ },
+ {
+  "input": "Notice from CBI: An arrest warrant has been issued against you in a money laundering case. Join the video call with the investigating officer immediately. Do not inform anyone, this is a confidential matter.",
+  "probability": 0.8879069020516717
+ },
+ {
+  "input": "TRAI: Your mobile number will be blocked in 2 hours due to illegal activity registered on your Aadhaar. Press 9 to speak to customer care.",
+  "probability": 0.9914361713574467
+ },
+ {
+  "input": "Part time job offer! Earn Rs 3000-8000 daily from home by liking YouTube videos. No investment. Contact HR on Telegram @easyearn_hr",
+  "probability": 0.9785363597745094
+ },
+ {
+  "input": "Ghar baithe kamaye 5000 roz! Sirf YouTube videos like karo. Abhi join karo Telegram pe: t.me/dailytask_earn",
+  "probability": 0.9965442932831183
+ },
+ {
+  "input": "Join our VIP stock tips group. Guaranteed returns of 300% in 1 month, double your money with zero risk. Limited seats, register now: bit.ly/vip-trade99",
+  "probability": 0.9672835836091176
+ },
+ {
+  "input": "Pre-approved instant loan of Rs 5,00,000 without CIBIL check. No documents needed. Download the app now: http://quickcash-loan.in/app.apk",
+  "probability": 0.960798579433627
+ },
+ {
+  "input": "HDFC Bank: Your account has been temporarily suspended. To reactivate, please share the OTP you just received with our executive who will call you shortly.",
+  "probability": 0.5819377678049248
+ },
+ {
+  "input": "Hi Mum, this is my new number, my phone fell in water. I need to pay a bill urgently, can you send Rs 18,000 to this UPI ID? I will return it tomorrow. Don't call, I can't talk right now.",
+  "probability": 0.11714924318943257
+ },
+ {
+  "input": "Papa mera phone kharab ho gaya, ye mera naya number hai. Urgent 15000 chahiye hospital ke liye, is UPI pe bhej do jaldi. Call mat karna abhi baat nahi kar sakta",
+  "probability": 0.867761409338505
+ },
+ {
+  "input": "Dear customer your Paytm KYC has expired. Your wallet will be suspended within 24 hrs. Click to complete KYC: tinyurl.com/paytm-kyc-now",
+  "probability": 0.9676303400926795
+ },
+ {
+  "input": "प्रिय ग्राहक, आपका बैंक खाता आज बंद कर दिया जाएगा। केवाईसी अपडेट करने के लिए इस लिंक पर क्लिक करें http://bit.ly/kyc-bank-hindi",
+  "probability": 0.5407517228196881
+ },
+ {
+  "input": "Vahan Parivahan: An e-challan of Rs 1,000 has been issued for your vehicle. Pay now to avoid court action. Download RTO Challan app: http://rto-echallan.co/RTO_Challan.apk",
+  "probability": 0.9823429504464265
+ },
+ {
+  "input": "Income Tax Department: You are eligible for an income tax refund of Rs 15,490. Click here to verify your bank account details and claim: http://incometax-refund.online/claim",
+  "probability": 0.9986760728550084
+ },
+ {
+  "input": "Your Indane gas connection will be disconnected today due to pending e-KYC. Call our officer on 7012345678 immediately to avoid disconnection.",
+  "probability": 0.9998627790192968
+ },
+ {
+  "input": "Namaste, main SBI head office se bol raha hoon. Aapka ATM card block ho gaya hai. Abhi jo OTP aaya hai woh batayiye taaki hum card chalu kar sakein.",
+  "probability": 0.17266541361324944
+ },
+ {
+  "input": "Your SBI reward points worth Rs 7,250 will expire today. Redeem now by installing SBI Rewards: https://sbi-rewardz.in/SBI_Reward.apk",
+  "probability": 0.9596564236892986
+ },
+ {
+  "input": "प्रधानमंत्री योजना के तहत आपको 5000 रुपये मिलेंगे। रजिस्ट्रेशन के लिए अपना आधार नंबर और ओटीपी इस नंबर पर व्हाट्सएप करें 9090909090",
+  "probability": 0.943559286572031
+ },
+ {
+  "input": "We have recorded your video call. Pay Rs 50,000 within 2 hours or we will send it to all your contacts and family. Do not go to the police.",
+  "probability": 0.9794881888015781
+ },
+ {
+  "input": "Congratulations, you are selected for the IPO allotment group by Sharekhan Wealth. Deposit Rs 10,000 to start and earn guaranteed daily profit. Join WhatsApp group: chat.whatsapp.com/Kx9ShareProfit",
+  "probability": 0.9539058068025486
+ },
+ {
+  "input": "123456 is your OTP for transaction of INR 2,499.00 at AMAZON on your SBI Credit Card ending 4321. Valid for 10 mins. Do not share this OTP with anyone. - SBI Card",
+  "probability": 0.015329679378203261
+ },
+ {
+  "input": "Dear Customer, Rs.5,000.00 has been debited from account XX7890 to VPA ramesh@okicici on 05-12-26. If not done by you, call 1800-1234 to report. -HDFC Bank",
+  "probability": 0.03380588868110473
+ },
+ {
+  "input": "Your a/c no. XXXXXXXX4567 is credited by Rs.12,000.00 on 04-12-26 by a/c linked to mobile 9XXXXXX123 (IMPS Ref no 434512345678). -PNB",
+  "probability": 0.8357581829005473
+ },
+ {
+  "input": "Your Amazon package with Ayurvedic Hair Oil will be delivered today by 9 PM. Track your package: amazon.in/track. Delivery OTP 4821, share it only with the delivery agent at your door.",
+  "probability": 0.21886323682496722
+ },
+ {
+  "input": "Your Flipkart order for Bajaj Mixer Grinder has been shipped and will be delivered by Tuesday, Dec 8. Track at flipkart.com/orders",
+  "probability": 0.0046353154221988714
+ },
+ {
+  "input": "Dear Consumer, your electricity bill for Nov 2026 for CA No 1234567890 is Rs 1,842.00, due date 20-12-2026. Pay online at the official website or the app. Ignore if already paid.",
+  "probability": 0.023927623725464357
+ },
+ {
+  "input": "प्रिय उपभोक्ता, नवंबर 2026 का आपका बिजली बिल 1,842 रुपये है। अंतिम तिथि 20-12-2026 है। यदि भुगतान कर दिया है तो कृपया इस संदेश को अनदेखा करें।",
+  "probability": 0.4473274007064233
+ },
+ {
+  "input": "You have successfully paid Rs 250.00 to Sharma General Store via UPI. UPI Ref No 434598761234. - Google Pay",
+  "probability": 0.010719165035057187
+ },
+ {
+  "input": "Mummy main ghar 8 baje tak pahunch jaunga, khana mat banana aaj bahar se le aaunga",
+  "probability": 0.004915924797180078
+ },
+ {
+  "input": "दादी जी प्रणाम, कल रविवार को हम सब आपसे मिलने आ रहे हैं। बच्चे बहुत खुश हैं।",
+  "probability": 0.034554253874856874
+ },
+ {
+  "input": "Hi Papa, reached Pune safely. Will call you after dinner. Take your BP medicine on time.",
+  "probability": 0.005014354678413231
+ },
+ {
+  "input": "PNR 4521367890, Train 12951, Dt 10-12-26, From NDLS to MMCT, Class 3A, B2 34. Chart prepared. Have a happy journey. -IRCTC",
+  "probability": 0.48031387571854217
+ },
+ {
+  "input": "Reminder: Your appointment with Dr. Mehta at City Care Clinic is on 9 Dec at 11:30 AM. Please bring your previous reports. To reschedule call the clinic reception.",
+  "probability": 0.02469159025024493
+ },
+ {
+  "input": "OTP for login to ICICI Bank iMobile is 908172. Do not share it with anyone. ICICI Bank never asks for OTP over call or SMS.",
+  "probability": 0.07883609494861893
+ },
+ {
+  "input": "Recharge of Rs 299 successful for 9XXXXXX210. Validity till 05-01-2027. Data 1.5GB/day. Thank you for using Jio.",
+  "probability": 0.0006366894016015945
+ },
+ {
+  "input": "Your Indane LPG refill booking no. 8765432 is confirmed. Cash memo generated. Delivery expected within 2 days. Please pay only the amount printed on the cash memo.",
+  "probability": 0.030708911138665855
+ },
+ {
+  "input": "Aunty kal society mein subah 10 se 2 baje tak paani nahi aayega, tank bhar ke rakh lena",
+  "probability": 0.3224557411375303
+ },
+ {
+  "input": "Dear Pensioner, your pension for November 2026 of Rs 32,450 has been credited to your account XX3344. - SBI Pension",
+  "probability": 0.20534842247587423
+ },
+ {
+  "input": "Dear Customer, as per RBI guidelines, please update your KYC at your nearest branch with valid ID proof. Ignore if already done. Bank never asks for KYC details over phone or SMS links. -Canara Bank",
+  "probability": 0.03691724490990255
+ },
+ {
+  "input": "Your order from Apollo Pharmacy has been packed and will be delivered by 6 PM today. For help call the store.",
+  "probability": 0.2036893191740275
+ },
+ {
+  "input": "आपके खाते XX4567 में 3,000 रुपये जमा किए गए हैं। उपलब्ध शेष राशि 18,250 रुपये। - बैंक ऑफ बड़ौदा",
+  "probability": 0.4955317338547177
+ },
+ {
+  "input": "Dear Parent, the school will remain closed on Monday 14 Dec due to the local election. Classes will resume on Tuesday. - Principal, DAV Public School",
+  "probability": 0.039986070418664234
+ },
+ {
+  "input": "Your LIC policy 123456789 premium of Rs 8,420 is due on 28-12-2026. Pay via LIC portal, app or at any LIC branch. Ignore if already paid.",
+  "probability": 0.5025578399180151
+ },
+ {
+  "input": "Sharma ji kal subah walk pe chal rahe ho? 6 baje park ke gate pe milte hain",
+  "probability": 0.004144208789618174
+ },
+ {
+  "input": "Rahul, I paid for the movie tickets. Your share is Rs 300, please send it on GPay whenever you get time.",
+  "probability": 0.011440711855901836
+ },
+ {
+  "input": "Your Aadhaar has been successfully updated. Update Request Number 1234/56789/01234. You can download your updated Aadhaar from the official UIDAI website after 7 days.",
+  "probability": 0.01214111382752561
+ },
+ {
+  "input": "Dear Customer, 4417 is your OTP to add beneficiary Suresh Kumar. If you have not initiated this, please call the bank immediately. Never share OTP. -Axis Bank",
+  "probability": 0.23549317544366488
+ },
+ {
+  "input": "बेटा, मैंने दवाई ले ली है। तुम चिंता मत करो, शाम को वीडियो कॉल करना।",
+  "probability": 0.01962186283968399
+ },
+ {
+  "input": "Out for delivery: Your Swiggy Instamart order will reach you in 12 minutes. Delivery partner Ravi is on the way.",
+  "probability": 0.003658664139526917
+ },
+ {
+  "input": "Big Diwali Sale at Reliance Digital! Up to 40% off on TVs and fridges. Visit your nearest store this weekend. T&C apply.",
+  "probability": 0.02419012993065786
+ },
+ {
+  "input": "Aapka Paytm Wallet recharge of Rs. 1,250 successful. Transaction ID: TXN9M3L4K7. Thank you!",
+  "probability": 0.00022968509769842637
+ },
+ {
+  "input": "Prize Alert! Aapka mobile number 9876543214 ko Rs. 75,000 mil sakta hai. Quick verification required. Reply with OTP 759384.",
+  "probability": 0.9998763886872774
+ },
+ {
+  "input": "Bank of Baroda: Aaple KYC verification pendings ahet. Reference ID: BOB849204. Kripya branch madhe japun aple papers verify karun ghya, thank you.",
+  "probability": 0.1354294409289435
+ },
+ {
+  "input": "Dear Customer, your SIM card number has won Rs 25,00,000 in Kaun Banega Crorepati lucky draw 2024. To claim your lottery amount, call our head office manager Mr. Sharma immediately on 9437281056.",
+  "probability": 0.9998013601338618
+ },
+ {
+  "input": "Are mi kal flipkart var sale baghat hoto, kharach chan deals aahet ani mala ek free gift pan milalay.",
+  "probability": 0.03137952845332465
+ },
+ {
+  "input": "⚡️ Hello! This is your DISCOM notice: scheduled maintenance on 15th June from 02:00‑04:00 hrs in your area. Expect brief power outage. Sorry for inconvenience. 😊",
+  "probability": 0.004764094786079543
+ },
+ {
+  "input": "Delivery alert: FedEx parcel (Tracking No: 7K3P9L) will be delivered by 6 PM. Please be present to receive.",
+  "probability": 0.03407776161349371
+ },
+ {
+  "input": "Bank alert: suspicious login attempt. Verify your identity with OTP 745312 at https://auth.mybank.co/verify.",
+  "probability": 0.9984721882883325
+ },
+ {
+  "input": "Bad credit score unna parledu. Mana instant loan app lo documents lekunda Rs 65,000 varaku instant approval vasthundi. Idi chudandi: https://instantcash-india.net/ref99",
+  "probability": 0.9876488602714346
+ },
+ {
+  "input": "Arre endi idi, PhonePe lo friend ki money pampithe scratch card lo 25 rupees vachai. Chala rojulaki edaina manchi item tagilindi.",
+  "probability": 0.09051998582256024
+ },
+ {
+  "input": "Hello, aapka delivery failed ho gaya hai. Reference ID: X7Z9P2M. Abhi payment karein 799 INR via https://securepay.co/invoice/9FJ7",
+  "probability": 0.9259861199056597
+ },
+ {
+  "input": "🚨 EMI ALERT: आपका बैंकेस लोन ₹12,500 का भुगतान आज 6 बजे तक बकाया है। तुरंत भुगतान करें ताकि कोई लेट फीस न लगें।",
+  "probability": 0.08664672382450671
+ },
+ {
+  "input": "PNB update: Aapka KYC verification process successfully complete ho gaya hai. Aapke account par ab sabhi banking services active hain. Regards, Team PNB.",
+  "probability": 0.043983530505795045
+ },
+ {
+  "input": "Hello, this is Neha from Amazon India hiring. Your onboarding documents are ready. Please upload the signed offer letter via the portal by 04-Oct. Thanks!",
+  "probability": 0.0021166095186558997
+ },
+ {
+  "input": "Namaste! Aapka pre-approved loan ₹85,000 abhi aapke registered mobile par mil sakta hai. Sirf Rs. 1,299 processing fee pay karen aur instant approval ke liye loan app install karen. Link: https://quickcash.in/app?ref=Z9X3K",
+  "probability": 0.9998013744337546
+ },
+ {
+  "input": "सावधान! आपका ICICI Bank account block होने जा रहा है क्योंकि आपका Aadhaar card link नहीं है। तुरंत official portal पर जा कर details update करें वरना penalty लगेगी।",
+  "probability": 0.978558336760451
+ },
+ {
+  "input": "Paytm urgent alert! Ungal KYC innum pending-la irukku. Indha message vantha udane link-la details fill pannunga, illana account 24 hours-la close aagum: https://paytm-kyc-verify.in/user",
+  "probability": 0.9934079643129482
+ },
+ {
+  "input": "Namaskar, aaple parcel delivery fail zale ahe karan recipient available navhta. Reschedule sathi Rs 28 bharun details verify kara.",
+  "probability": 0.9240979203381625
+ },
+ {
+  "input": "Your Amazon.in order #A1B2C3D4 confirmed! ₹5,799 का भुगतान हुआ। डिलीवरी अनुमान 3-4 दिन। धन्यवाद!",
+  "probability": 0.09826408619593344
+ },
+ {
+  "input": "Urgent update: unga Federal Bank loan accountku pre-approved top-up offer ready ah iruku, zero processing fee. Details ku https://www.federalbank.co.in visit pannunga.",
+  "probability": 0.22686379855056116
+ },
+ {
+  "input": "Happy Diwali! 🎆✨ Sabko shubhkamnayein, safe raho aur mithai ka maza lo.",
+  "probability": 0.009299142261186683
+ },
+ {
+  "input": "Welcome aboard! We look forward to having you in our team. Your employee ID is EMP-4521. Feel free to reach out for any assistance.",
+  "probability": 0.11313732151317929
+ },
+ {
+  "input": "Axis Bank Update: Aapka Rs 22,400 ka auto debit EMI success ho gaya hai for loan account 8492. Available balance is sufficient. Thank you for banking with us.",
+  "probability": 0.0017733767791891066
+ },
+ {
+  "input": "Attention! Aapka power supply band ho sakti hai. Rs.2,050 due. Install 'PowerPay' app now: http://app-pay.in/ab12cd",
+  "probability": 0.9989176825687471
+ },
+ {
+  "input": "Alert: HDFC netbanking block zali ahe. Unblock karnyastava ha message click kara ani OTP verify kara fast cutt.ly/HDFC-Secure-Login",
+  "probability": 0.9996365195417573
+ },
+ {
+  "input": "Aaplyala Reliance Smart madhun shopping kelabaddal 150 rupaye cashback milala aahe, to aapan pude vapru shakta.",
+  "probability": 0.01788473243433171
+ },
+ {
+  "input": "URGENT ALERT: Your HDFC Bank netbanking access is suspended today as per RBI guidelines. Complete Aadhaar re-KYC instantly at https://hdfc-netsecure.cc or your account will be permanently closed.",
+  "probability": 0.9776097568053171
+ },
+ {
+  "input": "Namaskar, apnar CESC bill generate hoyeche. Amar barir meter reading no 78241 ar bill ammount 1675 taka. kindly due date er modhye diye deben.",
+  "probability": 0.08964390824688744
+ },
+ {
+  "input": "प्रिय ग्राहक, आपका Amazon Order #A1B2C3D4E5 का डिलिवरी बॉय आज शाम 6‑7 बजे आपके पते पर पहुँचेगा। डिलीवरी के लिए OTP 834921 है। धन्यवाद!",
+  "probability": 0.0657746259806879
+ },
+ {
+  "input": "Bijli vibhag ki taraf se suchna di jaati hai ki aapka light bill over due hai. Aaj raat connection kaat diya jayega. Please is link par click karke payment clear karein http://bijli-bill-quickpay.net/update",
+  "probability": 0.9950168406389482
+ },
+ {
+  "input": "Babu, mee phone lo Axis Bank account ki sambandinchi KYC avvaledu ani bank nundi message ochindi. Mee account block avvakudadu ante konchem ee link lo chusi details pampandi: http://axis-net-kyc.info",
+  "probability": 0.987849458898853
+ },
+ {
+  "input": "Quick! ₹2,450 due. Pay now at https://quickpay.in/8k9l0 or call 7685432190. Failure to pay will cut your supply.",
+  "probability": 0.9999763984268807
+ },
+ {
+  "input": "सुनो भाई, आपका KBC lottery में 85 लाख रुपये का इनाम आया है। जल्दी से WhatsApp पर +91 9437258106 नंबर पर कॉल करो वरना यह पैसा किसी और को मिल जाएगा।",
+  "probability": 0.9889494884349465
+ },
+ {
+  "input": "⚡️Alert: Debit of INR 1,199 from your SBI card *****3210 at Amazon.in. Transaction ID: TXN9F7K2. For details visit https://www.amazon.in/orders",
+  "probability": 0.3088718984779406
+ },
+ {
+  "input": "Dear customer, State Bank lottery loru nundi meeku 50 lakhs tagilindi. Processing fee kindha 4500 rupees pay chesi money teesukondi",
+  "probability": 0.9945270151522602
+ },
+ {
+  "input": "अरे सुन, HCL Technologies में walk-in drive है कल Sector 62 Noida में। सुबह 10 बजे पहुँच जाना, HR का नाम Neha है। Resume की 2 copies ले लेना साथ में।",
+  "probability": 0.0456527414512448
+ },
+ {
+  "input": "Namaskar, apnar Punjab National Bank account teke 24,500 taka kete geche. Ei transaction ti cancel korar jonno apnar mobile e asa OTP gulo amake bolun.",
+  "probability": 0.9852972903035431
+ },
+ {
+  "input": "Dear user, aapka account block ho jayega agar abhi action nahi liya. Immediate payment ₹750 to 8965432107. Visit https://securelink.in/pay now!",
+  "probability": 0.9998203134922136
+ },
+ {
+  "input": "Baapre, kal e apnar Bajaj Finserv EMI due aache! Joldi net banking login kore payment kore din nahole charge lege jabe.",
+  "probability": 0.03756232380530704
+ },
+ {
+  "input": "प्रिय उम्मीदवार, आपका interview Infosys में HR round के लिए schedule किया गया है। कृपया अपने साथ updated resume और original identity proof जरूर रखें।",
+  "probability": 0.008696169793466674
+ },
+ {
+  "input": "Hello! Scheduled maintenance on 22-May between 02:00-04:00 hrs in your area. Power may be temporarily disrupted. – BSES",
+  "probability": 0.0026446871463635495
+ },
+ {
+  "input": "IDFC FIRST Bank: Dear user, your monthly loan installment of Rs 6720 has been cleared. Current outstanding balance is Rs 142800.",
+  "probability": 0.060879793412995285
+ },
+ {
+  "input": "Earn 5000 daily just by liking Instagram reels and posts. No skills needed. First payment will be released after activation fee of Rs 299. WhatsApp par ping karo: https://bit.ly/insta-task-india",
+  "probability": 0.9990624781919493
+ },
+ {
+  "input": "Booking Confirmed: Your table for 4 at Mainland China is reserved for tonight at 8:30 PM. Ref ID: 749281",
+  "probability": 0.054340492497436936
+ },
+ {
+  "input": "Urgent KYC reminder! Kotak Mahindra Bank: Aaple aadhar details update karne ani verification sathi kripya branch la visit kara. 📱 Official app madhe suddha ha option available ahe.",
+  "probability": 0.000796874181784652
+ },
+ {
+  "input": "Dear Customer, your SBI account KYC is due for periodic updation. Please visit your nearest SBI branch with original PAN and Aadhaar to avoid service restriction. -State Bank of India",
+  "probability": 0.007255497976186051
+ },
+ {
+  "input": "Hi sir, ami apnake offer letter er follow-up er jonno call korechilam. Apni ki decision nicchen seta kindly ajker modhye amader mail kore janaben ki?",
+  "probability": 0.005221516820145609
+ },
+ {
+  "input": "Hey Mom, kal shaam 6 baje hum dinner ke liye mil rahe hain, please aajka khana ready rakhna.",
+  "probability": 0.01020652821378751
+ },
+ {
+  "input": "आपका Amazon Pay लोन EMI ₹3,250.00 आज 10:30 बजे डेबिट हुआ। विवरण देखें: https://www.amazon.in/gp/youraccount",
+  "probability": 0.11204520253151767
+ },
+ {
+  "input": "Bluedart courier alert! Aapka item delivery failed ho gaya hai kyunki receiver unavailable tha. Re-schedule karne aur 15 rupees charge pay karne ke liye is link par click karo: https://bluedart-quick-ship.net",
+  "probability": 0.9879276054480826
+ },
+ {
+  "input": "प्रिय ग्राहक, आपका SBI account KYC update process pending है। कृपया अपने नजदीकी branch में जाकर document submit करें या official SBI YONO app use करें।",
+  "probability": 0.06963588401135352
+ },
+ {
+  "input": "⚡️Your power supply is at risk! Pay Rs.2,199 by 8 PM to avoid cut. Use app ID 845721. No action = no light.⚡️",
+  "probability": 0.9852870979927154
+ },
+ {
+  "input": "Attention: aapka payment Rs. 5,120.00 successfully received on 02-Jun. Receipt No: 8H5J2K6L. Thank you for timely payment!",
+  "probability": 0.001912003540252922
+ },
+ {
+  "input": "Good day, your West Bengal State Electricity Board account 6392748190 has a pending amount of Rs. 2,980. Please clear by 10-Nov to avoid penalty.",
+  "probability": 0.3525168762251886
+ },
+ {
+  "input": "KBC Winner! Aap jeet gaye ₹3,75,000. Claim karne ke liye aapko Rs. 2,500 processing fee transfer karni hogi. Bank: Axis, IFSC: AXIS0001234, A/C: 6034567890. Dhanyavaad!",
+  "probability": 0.9948471390685372
+ },
+ {
+  "input": "Dear Customer, ungaloda HDFC bank account-ku annual KYC update panna vendirukku. Indha masam kadaisiyaana thethiku munnadi ungaloda arukil ulla branch-ku thevaiyana document-oda visit pannungal, illa na official app use pannunga.",
+  "probability": 0.01251922328803865
+ },
+ {
+  "input": "Alert! Apnar Bank of Baroda account a byabostha neoar age Pan card link korun, nahole penalty lagbe. Immediate action required.",
+  "probability": 0.9983317335958142
+ },
+ {
+  "input": "Hey! u won Rs.5,20,000 in our lottery. Plz send Rs.2500 fee to account 8420-5719-66 and give ur bank deets. Thx!",
+  "probability": 0.9848608482105572
+ },
+ {
+  "input": "Parcel dispatched! Order ID: 9KJ4L2M5. Delivery by tomorrow.",
+  "probability": 0.0020622341209888444
+ },
+ {
+  "input": "Dear applicant, apni ki agami kal tech support executive role er jonno interview dile comfortable hoben? Tomar resume khub bhalo legeche, tai ami apnake ekti slot assign korchi.",
+  "probability": 0.007929083074142649
+ }
+]

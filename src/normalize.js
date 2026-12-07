@@ -20,18 +20,22 @@ export function normalizeWithMap(input) {
   const out = [];
   const map = [];
   let pendingSpace = false;
+  let spaceAt = 0;
   let i = 0;
   for (const ch of original) {
     const start = i;
     i += ch.length;
     if (ZERO_WIDTH.has(ch)) continue;
     if (WS_CHARS.has(ch)) {
-      if (out.length > 0) pendingSpace = true;
+      if (out.length > 0 && !pendingSpace) {
+        pendingSpace = true;
+        spaceAt = start;
+      }
       continue;
     }
     if (pendingSpace) {
       out.push(' ');
-      map.push(start);
+      map.push(spaceAt);
       pendingSpace = false;
     }
     let c = ch.toLowerCase();
