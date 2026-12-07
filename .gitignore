@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+ml/.venv/
+ml/__pycache__/
+**/__pycache__/
+data/raw/
+test-results/
+playwright-report/
+.DS_Store
