@@ -124,7 +124,7 @@ export const RULES = [
     all: [
       [String.raw`\b(e-?kyc|kyc|pan card|pan|aadhaar|aadhar)\b`, 'केवाईसी', 'पैन', 'आधार'],
       [
-        String.raw`\b(expire|expired|expiring|block|blocked|suspend|suspended|deactivat|band|close|closed|update (now|immediately|today)|click)`,
+        String.raw`\b(expir\w*|block\w*|suspend\w*|deactivat\w*|band|close|closed|update (now|immediately|today)|click)`,
         'बंद', 'ब्लॉक', 'अपडेट करने के लिए',
       ],
     ],
@@ -155,7 +155,7 @@ export const RULES = [
     advice: 'call',
     all: [
       [String.raw`\b(electricity|power|bijli|light|gas|lpg|connection)\b`, 'बिजली', 'गैस', 'कनेक्शन'],
-      [String.raw`\b(disconnect|disconnected|disconnection|cut|kaat|kat diya|katega)`, 'काट', 'कट'],
+      [String.raw`\b(disconnect\w*|cut|kaat|kat diya|katega)`, 'काट', 'कट'],
       [String.raw`\b(tonight|today|aaj|immediately|turant|officer|adhikari)\b`, 'आज', 'तुरंत', 'अधिकारी'],
     ],
     reason: {
@@ -195,7 +195,7 @@ export const RULES = [
     advice: 'call',
     all: [
       [String.raw`\b(trai|dot|telecom department|department of telecom)\b`, 'ट्राई', 'दूरसंचार'],
-      [String.raw`\b(block|blocked|disconnect|deactivat|band|illegal)`, 'बंद', 'ब्लॉक'],
+      [String.raw`\b(block\w*|disconnect\w*|deactivat\w*|band|illegal)`, 'बंद', 'ब्लॉक'],
     ],
     reason: {
       en: 'It claims TRAI or the telecom department will block your number. TRAI does not call or message people to block numbers.',

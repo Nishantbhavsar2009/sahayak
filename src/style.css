@@ -17,6 +17,7 @@
   font-size: 125%; /* 20px base: large type for older eyes */
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;

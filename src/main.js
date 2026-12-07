@@ -77,6 +77,7 @@ function renderResult(r) {
   box.querySelector('.verdict-line').textContent = s.verdictLine[v];
 
   $('main-advice').textContent = v === 'safe' ? s.advice.safe : s.advice[mainAdvice(r)];
+  $('help-cards').hidden = v === 'safe';
 
   const bad = r.rules.hits.filter((h) => h.kind === 'scam').sort((a, b) => b.weight - a.weight);
   const good = r.rules.hits.filter((h) => h.kind === 'safe');
@@ -100,7 +101,7 @@ function renderResult(r) {
     li.textContent = h.reason[lang];
     gl.append(li);
   }
-  $('model-line').textContent = r.probability == null ? s.modelOff : s.modelLine(Math.round(r.probability * 100));
+  $('model-line').textContent = r.probability == null ? s.modelOff : s.modelLine(Math.min(99, Math.max(1, Math.round(r.probability * 100))));
 
   const n = renderMarked(r.rules.original, r.rules.hits);
   if (!n) $('marked').append(document.createTextNode(''));
