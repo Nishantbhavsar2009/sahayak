@@ -4,7 +4,7 @@ A free, private, Hindi + English scam checker for parents and grandparents in In
 Paste (or screenshot) an SMS or WhatsApp message and get **Looks safe / Be careful / Likely scam**, the red flags
 marked in the message, and the **one right thing to do**, read aloud if you want.
 
-**Live demo:** LIVE_URL  ·  **How accurate is it?** LIVE_URL/accuracy.html
+**Live demo:** https://sahayak-scam-check.vercel.app  ·  **How accurate is it?** https://sahayak-scam-check.vercel.app/accuracy.html
 
 Built for the BUILD 4 ALL hackathon (CS4ALL, December 2026).
 

@@ -78,3 +78,26 @@ test('reads a screenshot with on-device OCR', async ({ page }) => {
   await page.getByRole('button', { name: 'Check this message' }).click();
   await expect(page.locator('#verdict')).toHaveClass(/v-scam/);
 });
+
+test('works offline after the first visit (service worker)', async ({ page, context }) => {
+  await page.goto('/');
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.reload(); // let the service worker control the page
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole('button', { name: /Bank KYC message/ }).click();
+  await expect(page.locator('#verdict')).toHaveClass(/v-scam/);
+  await expect(page.locator('#model-line')).toContainText('%');
+  await context.setOffline(false);
+});
+
+test('reflows at 320 px wide (WCAG 1.4.10, covers 200% zoom): no sideways scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  await page.getByRole('button', { name: /Bank KYC message/ }).click();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
