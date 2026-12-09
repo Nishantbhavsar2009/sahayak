@@ -90,6 +90,26 @@
   "model_text": "i̇stanbul"
  },
  {
+  "input": " hello ",
+  "normalized": "hello",
+  "model_text": "hello"
+ },
+ {
+  "input": "a\u001cb\u001fc",
+  "normalized": "a b c",
+  "model_text": "a b c"
+ },
+ {
+  "input": "😀😀 Share OTP now 🎉",
+  "normalized": "😀😀 share otp now 🎉",
+  "model_text": "😀😀 share otp now 🎉"
+ },
+ {
+  "input": " line sep",
+  "normalized": "line sep",
+  "model_text": "line sep"
+ },
+ {
   "input": "Dear SBI customer, your YONO account will be blocked today due to pending KYC. Update PAN immediately: http://sbi-kyc-update.xyz/login",
   "normalized": "dear sbi customer, your yono account will be blocked today due to pending kyc. update pan immediately: http://sbi-kyc-update.xyz/login",
   "model_text": "dear sbi customer, your yono account will be blocked today due to pending kyc. update pan immediately: xurlx"

@@ -20,23 +20,23 @@
     </header>
     <main id="main" class="wrap">
       <h1>How accurate is this?</h1>
-      <p class="lead">Short answer: it catches most scam-style messages we tested, and rarely raises a false alarm on genuine ones. But we tested it on <strong>made-up and synthetic messages</strong>, not on real messages people received. Nobody can promise it catches every scam.</p>
-
-      <section class="card" aria-labelledby="h-head">
-        <h2 id="h-head">Main result: our 60 hand-written test messages</h2>
-        <p class="big-number" id="headline">Loading…</p>
-        <p>We wrote 60 short messages: 30 that look like Indian scams (fake KYC, electricity cut, UPI "refund", lottery, courier, digital arrest, job and loan offers…) and 30 genuine messages that look similar (bank OTPs, debit alerts, real electricity bills, deliveries, family chats). English, Hindi and Hinglish.</p>
-        <p>"Caught" means Sahayak said <strong>Be careful</strong> or <strong>Likely scam</strong>. "Wrongly flagged" means it said one of those for a genuine message.</p>
-        <p><strong>Be cautious about this number.</strong> We froze this test set (git commit <code id="commit"></code>) before writing any rules or training the model, and never trained on it. But the same team wrote the test messages and then wrote the rules, so the rules may fit our own writing style. The external test below is the fairer check.</p>
-        <section lang="hi" class="privacy" aria-label="हिंदी में सार">
-          <p><strong>हिंदी में:</strong> <span id="headline-hi"></span> ये संदेश हमने ख़ुद लिखे हैं, असली लोगों के मैसेज नहीं हैं। इसलिए असली दुनिया में नतीजे कम भी हो सकते हैं।</p>
-        </section>
-      </section>
+      <p class="lead">Short answer: on the messages we tested, it caught most scam-style messages and raised few false alarms on genuine ones. But we tested it on <strong>made-up and synthetic messages</strong>, not on real messages people received. Nobody can promise it catches every scam.</p>
 
       <section class="card" aria-labelledby="h-ext">
-        <h2 id="h-ext">External check: 120 messages we did not write</h2>
-        <p id="external">Loading…</p>
+        <h2 id="h-ext">Main result: 120 messages we did not write</h2>
+        <p class="big-number" id="external">Loading…</p>
+        <p>"Caught" means Sahayak said <strong>Be careful</strong> or <strong>Likely scam</strong>. "Wrongly flagged" means it said one of those for a genuine message.</p>
+        <section lang="hi" class="privacy" aria-label="हिंदी में सार">
+          <p><strong>हिंदी में:</strong> <span id="headline-hi"></span> ये सब बनाए हुए या सिंथेटिक मैसेज हैं, असली लोगों को आए मैसेज नहीं। इसलिए असली दुनिया में नतीजे कम भी हो सकते हैं।</p>
+        </section>
         <p>This is the <em>Indian Multilingual Scam Message Dataset</em> by karanverma19 on Hugging Face (Apache-2.0): 60 scam and 60 legitimate messages in Hindi, Hinglish and English. We used it only for testing. Many of its messages are short and template-like, so it is also not the same as real life.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-head">
+        <h2 id="h-head">Developer check: our 60 hand-written test messages</h2>
+        <p id="headline">Loading…</p>
+        <p>We wrote 60 short messages: 30 that look like Indian scams (fake KYC, electricity cut, UPI "refund", lottery, courier, digital arrest, job and loan offers…) and 30 genuine messages that look similar (bank OTPs, debit alerts, real electricity bills, deliveries, family chats). English, Hindi and Hinglish.</p>
+        <p><strong>Be cautious about this number.</strong> We froze this test set (git commit <code id="commit"></code>) before writing any rules or training the model, and never trained on it. But the same team wrote the test messages and then wrote the rules, so the rules may fit our own writing style. The external test above is the fairer check. We also changed some rules on 9 Dec after an independent code review; one change briefly caused a false alarm on test message g04 (a genuine Amazon delivery OTP), which we then fixed, so this set is no longer fully "unseen".</p>
       </section>
 
       <section class="card" aria-labelledby="h-abl">
@@ -62,7 +62,7 @@
           <li>They are not real-world accuracy. No test set here contains real messages sent to real people.</li>
           <li>We have not run a study with older users. Nobody's opinion or result is claimed here.</li>
           <li>New scam types appear all the time. A "Looks safe" result is not a guarantee.</li>
-          <li>The Hindi wording was written by the team and is being checked by a native speaker.</li>
+          <li>The Hindi wording was written by the team with AI help and has not yet been reviewed by a native speaker.</li>
         </ul>
       </section>
 
@@ -79,8 +79,8 @@
         <ol>
           <li>The message is cleaned up the same way every time (small letters, Hindi digits to 0-9, hidden characters removed, tricks like "acc0unt" fixed).</li>
           <li><strong>Rules</strong> look for red flags: asking for an OTP or PIN, a PIN to "receive" money, .apk files, shortened or fake-looking links, threats to block your account or cut your electricity, prizes, fees, secrecy, "digital arrest". Each adds points. Safe signs (like "do not share this OTP") take points away.</li>
-          <li><strong>The model</strong> breaks the message into small letter-chunks (2 to 5 characters, so it copes with Hinglish spellings), weighs each chunk by what it learned from about 7,000 example messages, and outputs a scam-likeness score. It adds or removes up to 2 points.</li>
-          <li>Very serious red flags (OTP/PIN request, PIN to receive money, .apk, digital arrest, screen-sharing apps) always give <strong>Likely scam</strong>. Otherwise 3+ points is Likely scam, 1.5+ is Be careful, less is Looks safe.</li>
+          <li><strong>The model</strong> breaks the message into small letter-chunks (2 to 5 characters, so it copes with Hinglish spellings), weighs each chunk by what it learned from about 7,000 example messages, and outputs a score. It is not a calibrated probability, so the app only shows it as a high / medium / low warning. It adds or removes up to 2 points.</li>
+          <li>Very serious red flags (OTP/PIN request, PIN to receive money, .apk, digital arrest, screen-sharing apps) always give <strong>Likely scam</strong>. Otherwise 3+ points is Likely scam, 1.5+ is Be careful, less is No clear scam signs. Serious flags such as a look-alike link or a KYC threat are always at least Be careful, and reassuring phrases ("do not share your OTP") are ignored when the message has an unknown link.</li>
         </ol>
         <p>The training data: the UCI SMS Spam Collection (5,574 English SMS, CC BY 4.0) and Ridham115's Indian Scam SMS dataset (1,580 synthetic messages, CC BY 4.0). Full credits are in the <a href="https://github.com/Nishantbhavsar2009/sahayak">source code</a>.</p>
       </section>

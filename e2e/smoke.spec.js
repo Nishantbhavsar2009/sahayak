@@ -12,13 +12,25 @@ test('a KYC scam example shows "Likely scam", red flags, highlights and 1930', a
   expect(await page.locator('#marked mark').count()).toBeGreaterThan(1);
   await expect(page.locator('a[href="tel:1930"]')).toBeVisible();
   await expect(page.locator('a[href="https://sancharsaathi.gov.in/sfc/"]')).toBeVisible();
-  await expect(page.locator('#model-line')).toContainText('%');
+  await expect(page.locator('#model-line')).toContainText(/HIGH|MEDIUM|LOW/);
 });
 
-test('a genuine bank OTP looks safe', async ({ page }) => {
+test('a genuine bank OTP is green, and the help routes are still shown', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /Bank OTP message/ }).click();
   await expect(page.locator('#verdict')).toHaveClass(/v-safe/);
+  await expect(page.locator('#verdict')).toContainText('No clear scam signs');
+  await expect(page.locator('a[href="tel:1930"]')).toBeVisible();
+  await expect(page.locator('a[href="https://sancharsaathi.gov.in/sfc/"]')).toBeVisible();
+});
+
+test('editing the message hides the old result', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Bank KYC message/ }).click();
+  await expect(page.locator('#result')).toBeVisible();
+  await page.getByLabel('Paste or type the message here').press('End');
+  await page.getByLabel('Paste or type the message here').type(' x');
+  await expect(page.locator('#result')).toBeHidden();
 });
 
 test('typed Hinglish scam + Hindi toggle', async ({ page }) => {
@@ -54,9 +66,9 @@ test('checking a message sends nothing over the network', async ({ page, baseURL
   await expect(page.locator('#verdict')).toBeVisible();
   await page.getByRole('button', { name: /Electricity cut/ }).click();
   await expect(page.locator('#verdict')).toHaveClass(/v-scam/);
-  // Nothing at all is requested after the page has loaded: the message never leaves the browser.
-  expect(after.filter((x) => !x.startsWith('GET ' + new URL(baseURL).origin))).toEqual([]);
-  expect(after.some((x) => x.includes('secret'))).toBe(false);
+  // Checking messages makes no network request at all: the message never leaves the browser.
+  expect(after).toEqual([]);
+  void baseURL;
 });
 
 for (const path of ['/', '/accuracy.html']) {
@@ -90,7 +102,7 @@ test('works offline after the first visit (service worker)', async ({ page, cont
   await page.reload();
   await page.getByRole('button', { name: /Bank KYC message/ }).click();
   await expect(page.locator('#verdict')).toHaveClass(/v-scam/);
-  await expect(page.locator('#model-line')).toContainText('%');
+  await expect(page.locator('#model-line')).toContainText(/HIGH|MEDIUM|LOW/);
   await context.setOffline(false);
 });
 

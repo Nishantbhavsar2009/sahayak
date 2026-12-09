@@ -6,7 +6,7 @@ import re
 import unicodedata
 
 ZERO_WIDTH = {"\u200b", "\u200c", "\u200d", "\u2060", "\ufeff", "\u00ad"}
-WS_CHARS = set("\t\n\x0b\x0c\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000")
+WS_CHARS = set("\t\n\x0b\x0c\r\x1c\x1d\x1e\x1f\x85 \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000")
 DEV_DIGIT_START = 0x0966
 LEET = {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s"}
 
@@ -50,4 +50,4 @@ def model_text(text: str) -> str:
     t = URL_RE.sub(" xurlx ", normalize(text))
     t = re.sub(r"[0-9]", "0", t)
     t = re.sub(r" {2,}", " ", t)
-    return t.strip()
+    return t.strip(" ")

@@ -28,14 +28,14 @@
       <form id="form" class="card" novalidate>
         <label for="message" class="label" data-i18n="inputLabel">Paste or type the message here</label>
         <p id="message-hint" class="hint" data-i18n="inputHint">Tip: press and hold in the box, then tap "Paste".</p>
-        <textarea id="message" rows="6" aria-describedby="message-hint form-error" autocomplete="off" spellcheck="false"></textarea>
+        <textarea id="message" rows="6" maxlength="5000" aria-describedby="message-hint form-error" autocomplete="off" spellcheck="false"></textarea>
         <p id="form-error" class="error" role="alert" hidden></p>
         <div class="actions">
           <button type="submit" class="btn btn-primary" id="check" data-i18n="check">Check this message</button>
+          <input type="file" id="shot" accept="image/*" class="visually-hidden" aria-describedby="shot-hint" />
           <label class="btn btn-secondary file-btn" for="shot">
             <span aria-hidden="true">📷</span> <span data-i18n="screenshot">Read a screenshot</span>
           </label>
-          <input type="file" id="shot" accept="image/*" class="visually-hidden" aria-describedby="shot-hint" />
           <button type="button" class="btn btn-ghost" id="clear" data-i18n="clear">Clear</button>
         </div>
         <p id="shot-hint" class="hint" data-i18n="screenshotHint">Pick a screenshot of the message. The text is read on this phone (first time: downloads about 8 MB).</p>

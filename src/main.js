@@ -1,7 +1,7 @@
 import { STRINGS, getLang, setLang, applyStatic } from './i18n.js';
-import { classify, mainAdvice } from './classify.js';
+import { classify, mainAdvice, modelLevel } from './classify.js';
 import { SAMPLES } from './samples.js';
-import { speak, stopSpeaking, isSpeaking, speechSupported } from './speech.js';
+import { speak, stopSpeaking, isSpeaking, speechSupported, hasVoiceFor } from './speech.js';
 import { registerSW } from './sw-register.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,6 +20,9 @@ async function loadModel() {
   }
 }
 const modelReady = loadModel();
+// Never make someone wait long for the model: after 4 s, check with the rules only.
+const modelOrTimeout = Promise.race([modelReady, new Promise((r) => setTimeout(r, 4000))]);
+let ocrToken = 0;
 
 function t() {
   return STRINGS[lang];
@@ -74,10 +77,10 @@ function renderResult(r) {
   box.className = `verdict v-${v}`;
   box.querySelector('.verdict-icon').textContent = v === 'scam' ? '⛔' : v === 'careful' ? '⚠️' : '✅';
   box.querySelector('.verdict-word').textContent = s.verdict[v];
-  box.querySelector('.verdict-line').textContent = s.verdictLine[v];
+  const anyFlag = r.rules.hits.some((h) => h.kind === 'scam');
+  box.querySelector('.verdict-line').textContent = v === 'safe' && anyFlag ? s.verdictLine.safeMinor : s.verdictLine[v];
 
   $('main-advice').textContent = v === 'safe' ? s.advice.safe : s.advice[mainAdvice(r)];
-  $('help-cards').hidden = v === 'safe';
 
   const bad = r.rules.hits.filter((h) => h.kind === 'scam').sort((a, b) => b.weight - a.weight);
   const good = r.rules.hits.filter((h) => h.kind === 'safe');
@@ -101,7 +104,7 @@ function renderResult(r) {
     li.textContent = h.reason[lang];
     gl.append(li);
   }
-  $('model-line').textContent = r.probability == null ? s.modelOff : s.modelLine(Math.min(99, Math.max(1, Math.round(r.probability * 100))));
+  $('model-line').textContent = r.probability == null ? s.modelOff : s.modelLine(modelLevel(r.probability));
 
   const n = renderMarked(r.rules.original, r.rules.hits);
   if (!n) $('marked').append(document.createTextNode(''));
@@ -110,14 +113,17 @@ function renderResult(r) {
   $('result').hidden = false;
 }
 
-function speechText(r) {
-  const s = t();
+function speechText(r, l = lang) {
+  const s = STRINGS[l];
   const v = r.verdict;
-  const parts = [s.verdict[v] + '.', s.verdictLine[v]];
+  const anyFlag = r.rules.hits.some((h) => h.kind === 'scam');
+  const parts = [s.verdict[v] + '.', v === 'safe' && anyFlag ? s.verdictLine.safeMinor : s.verdictLine[v]];
   const bad = r.rules.hits.filter((h) => h.kind === 'scam').sort((a, b) => b.weight - a.weight).slice(0, 3);
-  for (const h of bad) parts.push(h.reason[lang]);
+  for (const h of bad) parts.push(h.reason[l]);
   parts.push(s.doHeading + ': ' + (v === 'safe' ? s.advice.safe : s.advice[mainAdvice(r)]));
-  if (v !== 'safe') parts.push(s.lostHeading + ' ' + s.lostBody);
+  // The reporting routes are always read out, whatever the verdict.
+  parts.push(s.lostHeading + ' ' + s.lostBody);
+  parts.push(s.noLossHeading + ' ' + s.noLossBody);
   return parts.join(' ');
 }
 
@@ -135,7 +141,7 @@ async function runCheck() {
   }
   err.hidden = true;
   $('message').removeAttribute('aria-invalid');
-  await modelReady;
+  await modelOrTimeout;
   const result = classify(text, modelFailed ? null : model);
   if (result.verdict === 'empty') {
     err.textContent = t().emptyInput;
@@ -170,6 +176,7 @@ $('clear').addEventListener('click', () => {
   $('result').hidden = true;
   $('form-error').hidden = true;
   $('ocr-status').textContent = '';
+  ocrToken++;
   stopSpeaking();
   last = null;
   $('message').focus();
@@ -193,34 +200,53 @@ $('speak').addEventListener('click', () => {
     return;
   }
   if (!last) return;
-  const { fellBack } = speak(speechText(last), lang, updateSpeakButton);
-  note.textContent = fellBack ? t().noHindiVoice : '';
-  note.hidden = !fellBack;
+  // No Hindi voice on this phone: read the English version instead of Hindi text with an English voice.
+  const useEnglish = lang === 'hi' && hasVoiceFor('hi') === false;
+  const { fellBack } = speak(speechText(last, useEnglish ? 'en' : lang), useEnglish ? 'en' : lang, updateSpeakButton);
+  note.textContent = useEnglish || fellBack ? t().noHindiVoice : '';
+  note.hidden = !(useEnglish || fellBack);
   updateSpeakButton();
 });
 $('shot').addEventListener('change', async (e) => {
   const file = e.target.files && e.target.files[0];
   e.target.value = '';
   if (!file) return;
+  const token = ++ocrToken;
+  const input = $('shot');
+  input.disabled = true;
   const status = $('ocr-status');
   status.textContent = t().ocrLoading;
   try {
     const { readImage } = await import('./ocr.js');
     const text = await readImage(file, (p) => {
-      status.textContent = `${t().ocrLoading} ${Math.round(p * 100)}%`;
+      if (token === ocrToken) status.textContent = `${t().ocrLoading} ${Math.round(p * 100)}%`;
     });
+    if (token !== ocrToken) return; // cleared or replaced while reading
     if (!text.trim()) {
       status.textContent = t().ocrEmpty;
       return;
     }
-    $('message').value = text.trim();
+    $('message').value = text.trim().slice(0, 5000);
+    hideResult();
     status.textContent = t().ocrDone;
     $('message').focus();
   } catch (err) {
     console.error(err);
-    status.textContent = t().ocrFail;
+    if (token === ocrToken) status.textContent = t().ocrFail;
+  } finally {
+    input.disabled = false;
   }
 });
+// An edited message makes the old result out of date, so hide it until "Check" is pressed again.
+$('message').addEventListener('input', hideResult);
+
+function hideResult() {
+  if ($('result').hidden) return;
+  $('result').hidden = true;
+  stopSpeaking();
+  updateSpeakButton();
+  last = null;
+}
 
 applyLanguage();
 registerSW(() => {

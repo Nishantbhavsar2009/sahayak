@@ -30,6 +30,10 @@ EDGE = [
     "UPI PIN daalo aur paise pao",
     "rs.500 a/c xx1234",
     "İstanbul",
+    "\u0085 hello \u0085",
+    "a\u001cb\u001fc",
+    "😀😀 Share OTP now 🎉",
+    "\u2028line\u2029sep",
 ]
 
 

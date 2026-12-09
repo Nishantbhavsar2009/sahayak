@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-09",
  "frozen_test_commit": "6bab2d9f6560ac089721063e3bc155932015c9bf",
  "headline": {
   "caught": 30,
@@ -116,10 +116,10 @@
    "rules": {
     "scams": 797,
     "genuine": 783,
-    "flagged": 625,
-    "red": 497,
-    "false_alarms": 52,
-    "false_red": 14
+    "flagged": 641,
+    "red": 512,
+    "false_alarms": 58,
+    "false_red": 19
    }
   }
  },

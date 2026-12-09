@@ -76,7 +76,8 @@ textarea {
 .btn-danger { background: var(--scam); border-color: var(--scam); color: #fff; }
 .btn:hover { filter: brightness(1.08); }
 .file-btn { cursor: pointer; }
-input[type='file']:focus-visible + .x, .file-btn:focus-within { outline: 4px solid var(--focus); }
+#shot:focus-visible + .file-btn, #shot:focus + .file-btn { outline: 4px solid var(--focus); outline-offset: 3px; }
+#shot:disabled + .file-btn { opacity: 0.6; cursor: progress; }
 
 .result { margin-top: 1rem; }
 .result:focus { outline: none; }

@@ -8,8 +8,28 @@
 
 import { normalizeWithMap } from './normalize.js';
 
-// Words that, just before a match, turn "share your OTP" into "do not share your OTP".
-const NEGATION = /(^|[\s,.])(do not|don't|dont|never|not to|mat|na|nahi|naa|मत|न|नहीं|ना)\s*$/u;
+// Negation words. A match is ignored if one of these appears inside the match or earlier in the same
+// clause (within ~30 characters): "do not share your OTP", "OTP kisi ko mat batana", "ओटीपी किसी को न बताएं".
+const NEG_WORD = /(^|[^a-z\u0900-\u097f])(do not|don't|dont|never|not|mat|na|nahi|nahin|naa|kabhi nahi|मत|न|नहीं|ना|कभी नहीं)(?=$|[^a-z\u0900-\u097f])/u;
+// Words that show the message is a *warning about* a scam, not the scam itself.
+const WARNING_WORD = /(beware|scam|fraud|alert:? never|savdhan|saavdhan|dhokha|thagi|सावधान|ठगी|धोखा|फ़्रॉड|फ्रॉड)/u;
+const CLAUSE_END = /[.!?।\n]/u;
+
+/** The clause (sentence piece) around [s, e): from the last sentence break before s to the next one after e. */
+function clauseAround(text, s, e) {
+  let a = s;
+  while (a > 0 && !CLAUSE_END.test(text[a - 1])) a--;
+  let b = e;
+  while (b < text.length && !CLAUSE_END.test(text[b])) b++;
+  return [a, b];
+}
+
+// Shared pieces for "asks for a secret" patterns, in English, Hinglish and Hindi, mixed freely.
+const L = '(?<![a-z0-9])';
+const R = '(?![a-z0-9])';
+const CRED = `${L}(otp|o\\.t\\.p|upi pin|atm pin|pin(?! ?code)|cvv|password|passcode|verification code|ओटीपी|पिन|सीवीवी|पासवर्ड)${R}`;
+const ASK_EN = `${L}(share|tell|send|give|provide|forward|read out|confirm|batao|bataiye|batayiye|bataye|batayein|bata do|bata dijiye|bhejo|bhejiye|bhej do|bhej de|bhejde|share karo|share karein|share kijiye|share kar do)${R}`;
+const ASK_HI = '(बताएं|बताएँ|बताइए|बताइये|बताओ|बता दें|भेजें|भेजिए|भेजो|भेज दें|शेयर करें|शेयर कीजिए|व्हाट्सएप करें|साझा करें|दे दें|दीजिए)';
 
 /** @typedef {{en: string, hi: string}} Bi */
 /**
@@ -35,18 +55,20 @@ export const RULES = [
     strong: true,
     advice: 'otp',
     negationGuard: true,
+    // Delivery OTPs are meant to be told to the delivery person at your door.
+    excludeClause: String.raw`only (with|to) (the |your )?delivery (agent|partner|boy|person|executive)|delivery (agent|partner|boy|person) at (your|the) door`,
     any: [
-      String.raw`\b(share|tell|send|give|provide|forward|read out|confirm|batao|bataiye|batayiye|bata do|bhejo|bhejiye|bhej do|share karo|share karein|share kijiye)\b[^.!?।]{0,40}\b(otp|o\.t\.p|upi pin|atm pin|pin|cvv|password|verification code)\b`,
-      String.raw`\b(otp|upi pin|atm pin|cvv)\b[^.!?।]{0,50}\b(batao|bataiye|batayiye|bata do|bhejo|bhejiye|bhej do|share karo|share karein|share kijiye|with our|to our|to the (executive|agent|officer)|with the (executive|agent|officer))`,
-      String.raw`(ओटीपी|पिन|सीवीवी)[^.!?।]{0,50}(बताएं|बताइए|बताओ|भेजें|भेजिए|भेजो|शेयर करें|व्हाट्सएप करें|साझा करें)`,
+      `${ASK_EN}[^.!?।\\n]{0,40}${CRED}`,
+      `${CRED}[^.!?।\\n]{0,50}(${ASK_EN}|${ASK_HI}|${L}(with|to) (our|the) (executive|agent|officer|customer care)${R})`,
+      `${ASK_HI.slice(0, -1)}|मुझे)[^.!?।\\n]{0,10}${CRED}`,
       String.raw`\b(otp|pin)\b[^.!?।]{0,40}\b(whatsapp|sms) (karein|karo|kare|this number|to)`,
       String.raw`\breply (back )?with\b[^.!?।]{0,20}\b(otp|code|pin)\b`,
       String.raw`\b(verify|verifying|confirm)\b[^.!?।]{0,30}\b(security|verification|6-digit|6 digit)? ?code sent to you`,
       String.raw`\b(code|otp)\b[^.!?।]{0,40}\b(bhej de|bhejde|bhej do|forward kar)`,
     ],
     reason: {
-      en: 'It asks you to share an OTP, PIN or password. Banks and real companies never ask for these.',
-      hi: 'इसमें आपसे OTP, PIN या पासवर्ड माँगा गया है। बैंक या असली कंपनी यह कभी नहीं माँगती।',
+      en: 'It asks you to share an OTP, PIN or password. Your bank will not ask for these by message or call.',
+      hi: 'इसमें आपसे OTP, PIN या पासवर्ड माँगा गया है। बैंक मैसेज या कॉल पर यह नहीं माँगता।',
     },
   },
   {
@@ -87,6 +109,7 @@ export const RULES = [
     weight: 5,
     strong: true,
     advice: 'police',
+    warningGuard: true,
     any: [
       String.raw`\bdigital(ly)? arrest`,
       'डिजिटल अरेस्ट',
@@ -98,8 +121,8 @@ export const RULES = [
       String.raw`\b(cbi|crime branch|cyber crime|narcotics bureau|ncb|enforcement directorate)\b[^.!?।]{0,80}\b(video call|arrest|case|warrant)`,
     ],
     reason: {
-      en: 'It pretends to be police, CBI or a court and talks about arrest. Police never arrest anyone over a phone or video call.',
-      hi: 'इसमें पुलिस, CBI या कोर्ट बनकर गिरफ़्तारी की बात की गई है। पुलिस कभी फ़ोन या वीडियो कॉल पर गिरफ़्तार नहीं करती।',
+      en: 'It pretends to be police, CBI or a court and talks about arrest. There is no such thing as a "digital arrest": police do not arrest people over a phone or video call.',
+      hi: 'इसमें पुलिस, CBI या कोर्ट बनकर गिरफ़्तारी की बात की गई है। "डिजिटल अरेस्ट" जैसी कोई चीज़ नहीं होती: पुलिस फ़ोन या वीडियो कॉल पर गिरफ़्तार नहीं करती।',
     },
   },
   {
@@ -108,7 +131,8 @@ export const RULES = [
     weight: 5,
     strong: true,
     advice: 'app',
-    any: [String.raw`\b(anydesk|any desk|teamviewer|quick ?support|rustdesk)\b`, String.raw`\bscreen ?shar(e|ing)\b`],
+    warningGuard: true,
+    any: [String.raw`\b(anydesk|any desk|teamviewer|quick ?support|rustdesk)\b`, String.raw`\bscreen ?shar(e|ing)\b`, 'एनी ?डेस्क', 'स्क्रीन शेयर'],
     reason: {
       en: 'It asks you to install a screen-sharing app. That lets a stranger control your phone.',
       hi: 'इसमें स्क्रीन-शेयर वाला ऐप डालने को कहा गया है। इससे कोई अजनबी आपका फ़ोन चला सकता है।',
@@ -159,8 +183,8 @@ export const RULES = [
       [String.raw`\b(tonight|today|aaj|immediately|turant|officer|adhikari)\b`, 'आज', 'तुरंत', 'अधिकारी'],
     ],
     reason: {
-      en: 'It says your electricity or gas will be cut today unless you call someone. Real companies send a written notice and never ask you to call a mobile number.',
-      hi: 'इसमें कहा गया है कि आज बिजली या गैस कट जाएगी, अगर आपने किसी को फ़ोन नहीं किया। असली कंपनी लिखित नोटिस भेजती है, किसी मोबाइल नंबर पर फ़ोन करने को नहीं कहती।',
+      en: 'It says your electricity or gas will be cut today unless you act now. This threat is a very common scam; check your bill or the company\'s official app instead.',
+      hi: 'इसमें कहा गया है कि अभी कुछ न किया तो आज बिजली या गैस कट जाएगी। यह धमकी बहुत आम ठगी है; इसकी जगह अपना बिल या कंपनी का असली ऐप देखें।',
     },
   },
   {
@@ -173,8 +197,8 @@ export const RULES = [
       [String.raw`\b(call|contact|sampark|whatsapp|baat|reach|message)\b`, 'संपर्क', 'कॉल', 'व्हाट्सएप', 'बात करें'],
     ],
     reason: {
-      en: 'It asks you to call or message a personal mobile number. Banks, power companies and the government do not work through personal numbers.',
-      hi: 'इसमें किसी निजी मोबाइल नंबर पर फ़ोन या मैसेज करने को कहा गया है। बैंक, बिजली कंपनी या सरकार निजी नंबर से काम नहीं करते।',
+      en: 'It asks you to call or message a personal mobile number. Banks and power companies normally use official helpline numbers, so check the number yourself first.',
+      hi: 'इसमें किसी निजी मोबाइल नंबर पर फ़ोन या मैसेज करने को कहा गया है। बैंक और बिजली कंपनियाँ आम तौर पर आधिकारिक हेल्पलाइन नंबर इस्तेमाल करती हैं, इसलिए पहले ख़ुद नंबर जाँचें।',
     },
   },
   {
@@ -184,8 +208,8 @@ export const RULES = [
     advice: 'call',
     any: [String.raw`\bpress [0-9]\b`, String.raw`[0-9] dabaye`, String.raw`[0-9] दबाएं`],
     reason: {
-      en: 'It is a recorded call asking you to "press 1". Government departments and couriers do not call like this.',
-      hi: 'यह रिकॉर्ड की हुई कॉल है जो "1 दबाएं" कहती है। सरकारी विभाग या कूरियर ऐसे कॉल नहीं करते।',
+      en: 'It asks you to "press 1" to talk to someone. Recorded calls like this about parcels, police or your number are a common scam trick.',
+      hi: 'इसमें "1 दबाएं" कहकर किसी से बात करवाने की बात है। पार्सल, पुलिस या नंबर बंद होने के बारे में ऐसी रिकॉर्ड की हुई कॉल ठगी की आम चाल है।',
     },
   },
   {
@@ -234,8 +258,8 @@ export const RULES = [
       'प्रोसेसिंग फीस', 'प्रोसेसिंग फ़ी', 'फीस जमा', 'फ़ी भर', 'शुल्क जमा', 'रुपये जमा करें',
     ],
     reason: {
-      en: 'It asks you to pay a fee first to get a prize, parcel, job or loan. That is the trick: the prize never comes.',
-      hi: 'इसमें इनाम, पार्सल, नौकरी या लोन के लिए पहले फीस भरने को कहा गया है। यही ठगी है, इनाम कभी नहीं आता।',
+      en: 'It asks you to pay a fee first to get a prize, parcel, job or loan. An unexpected demand like this is a common scam trick.',
+      hi: 'इसमें इनाम, पार्सल, नौकरी या लोन के लिए पहले फीस भरने को कहा गया है। अचानक आई ऐसी माँग ठगी की आम चाल है।',
     },
   },
   {
@@ -337,6 +361,8 @@ export const RULES = [
     kind: 'scam',
     weight: 2,
     advice: 'family',
+    // "Do not tell anyone your OTP" is good advice, not secrecy.
+    excludeClause: String.raw`(?<![a-z])(otp|pin|cvv|password)(?![a-z])|ओटीपी|पिन|पासवर्ड`,
     any: [
       String.raw`\b(do not|don't|dont) (tell|inform) (anyone|anybody|your family|family)`,
       String.raw`\b(do not|don't|dont) (go to|inform) (the )?police\b`,
@@ -356,15 +382,17 @@ export const RULES = [
     id: 'threat_expose',
     kind: 'scam',
     weight: 4,
-    advice: 'police',
+    advice: 'blackmail',
     any: [
+      String.raw`\b(video|photo|photos)\b[^.!?।]{0,30}\bviral (kar|kardenge|kar denge|ho jayega)`,
+      '(वीडियो|फ़ोटो|फोटो)[^.!?।]{0,30}वायरल',
       String.raw`\b(send|share|upload|leak|viral)\b[^.!?।]{0,40}\b(video|photo|photos|pictures)\b[^.!?।]{0,50}\b(contacts|family|relatives|friends)`,
       String.raw`\bor (else )?we will (send|share|leak|post)`,
       String.raw`\brecorded your\b`,
     ],
     reason: {
-      en: 'It threatens to share your video or photos unless you pay. Do not pay; report it to the cyber police.',
-      hi: 'इसमें पैसे न देने पर आपका वीडियो या फ़ोटो फैलाने की धमकी है। पैसे न दें, साइबर पुलिस को बताएँ।',
+      en: 'It threatens to share your video or photos unless you pay. This is blackmail, a crime.',
+      hi: 'इसमें पैसे न देने पर आपका वीडियो या फ़ोटो फैलाने की धमकी है। यह ब्लैकमेल है, जो अपराध है।',
     },
   },
   {
@@ -394,8 +422,8 @@ export const RULES = [
       'योजना के तहत',
     ],
     reason: {
-      en: 'It offers a refund, reward or government money if you click or share details. Real refunds come automatically.',
-      hi: 'इसमें रिफ़ंड, इनाम या सरकारी पैसे का लालच है, बस लिंक दबाएँ या जानकारी दें। असली रिफ़ंड अपने आप आता है।',
+      en: 'It offers a refund, reward or government money if you click or share details. Check in the official app or website yourself instead.',
+      hi: 'इसमें रिफ़ंड, इनाम या सरकारी पैसे का लालच है, बस लिंक दबाएँ या जानकारी दें। इसकी जगह ख़ुद असली ऐप या वेबसाइट पर देखें।',
     },
   },
   {
@@ -443,8 +471,8 @@ export const RULES = [
       String.raw`\bkisi (ke saath|se|ko) share (na|mat)`,
     ],
     reason: {
-      en: 'It tells you NOT to share the code. Real bank and delivery messages say this.',
-      hi: 'इसमें कोड किसी को न बताने को कहा गया है। असली बैंक और डिलीवरी मैसेज ऐसा ही कहते हैं।',
+      en: 'It tells you NOT to share the code. Real bank and delivery messages usually say this (scammers can copy it too).',
+      hi: 'इसमें कोड किसी को न बताने को कहा गया है। असली बैंक और डिलीवरी मैसेज आम तौर पर ऐसा कहते हैं (ठग भी इसकी नकल कर सकते हैं)।',
     },
   },
   {
@@ -460,8 +488,8 @@ export const RULES = [
       'नजदीकी branch', 'नज़दीकी शाखा', 'नजदीकी शाखा',
     ],
     reason: {
-      en: 'It sends you to the branch or reminds you the bank never asks for your OTP. That is what real banks say.',
-      hi: 'इसमें आपको शाखा जाने को कहा गया है या याद दिलाया गया है कि बैंक OTP नहीं माँगता। असली बैंक यही कहते हैं।',
+      en: 'It sends you to the branch or the official app, or reminds you the bank never asks for your OTP. Real banks usually say this.',
+      hi: 'इसमें आपको शाखा या असली ऐप पर जाने को कहा गया है, या याद दिलाया गया है कि बैंक OTP नहीं माँगता। असली बैंक आम तौर पर यही कहते हैं।',
     },
   },
   {
@@ -475,8 +503,8 @@ export const RULES = [
       'अनदेखा करें', 'यदि भुगतान कर दिया',
     ],
     reason: {
-      en: 'It is calm and says to ignore it if already done. Real bills and alerts read like this.',
-      hi: 'यह शांत भाषा में है और कहता है कि हो चुका हो तो अनदेखा करें। असली बिल और अलर्ट ऐसे ही होते हैं।',
+      en: 'It is calm and says to ignore it if already done. Real bills and alerts often read like this.',
+      hi: 'यह शांत भाषा में है और कहता है कि हो चुका हो तो अनदेखा करें। असली बिल और अलर्ट अक्सर ऐसे होते हैं।',
     },
   },
   {
@@ -501,33 +529,77 @@ const BAIT = ['secure', 'verify', 'verification', 'auth', 'login', 'update', 'ky
 // Real domains we know. Matching one is only a weak "safe" hint; scammers can still quote them.
 const OFFICIAL = ['sbi.co.in', 'onlinesbi.sbi', 'sbi', 'hdfcbank.com', 'icicibank.com', 'axisbank.com', 'kotak.com', 'pnbindia.in', 'paytm.com', 'phonepe.com', 'amazon.in', 'amazon.com', 'flipkart.com', 'indiapost.gov.in', 'fedex.com', 'irctc.co.in', 'uidai.gov.in', 'incometax.gov.in', 'npci.org.in', 'rbi.org.in', 'licindia.in', 'gov.in', 'nic.in', 'swiggy.com', 'zomato.com', 'jio.com', 'airtel.in', 'myntra.com', 'apollopharmacy.in', 'bsesdelhi.com', 'bses.co.in', 'bescom.org', 'tatapower.com', 'amazon.jobs', 'idfcfirstbank.com', 'bankofbaroda.in', 'canarabank.com', 'unionbankofindia.co.in', 'yesbank.in', 'indusind.com', 'cdslindia.com', 'nsdl.co.in', 'tataneu.com', 'bharatpetroleum.in', 'iocl.com', 'indane.co.in', 'hpgas.com'];
 
-const LINK_RE = /(?:https?:\/\/|www\.)[^\s]+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|in|net|org|xyz|top|online|info|co|ly|gd|me|io|site|club|live|app|link|apk|shop|vip|cc|tk|ml|ga|cf|gq|buzz|icu|pw|biz|gov|at|de|click|rest|monster|sbi)(?:\/[^\s]*)?/g;
+// Top-level domains we accept for links written without http:// or www. (e.g. "bit.ly/x", "sbi-kyc.xyz").
+const TLDS = new Set(['com', 'in', 'net', 'org', 'xyz', 'top', 'online', 'info', 'co', 'ly', 'gd', 'me', 'io', 'site', 'club', 'live', 'app', 'link', 'apk', 'shop', 'vip', 'cc', 'tk', 'ml', 'ga', 'cf', 'gq', 'buzz', 'icu', 'pw', 'biz', 'gov', 'at', 'de', 'click', 'rest', 'monster', 'sbi', 'zip', 'mov', 'ai', 'us', 'uk', 'to', 'su', 'ru', 'cn', 'store', 'tech', 'space', 'website', 'fun', 'pro', 'asia', 'work', 'jobs', 'bank', 'one', 'world', 'today', 'news', 'page', 'dev', 'cyou', 'sbs', 'cfd', 'lol', 'win', 'bid', 'loan', 'top']);
+// Candidate links. Runs on the original text (only lower-cased), never on the "acc0unt"-fixed text,
+// so a host like amaz0n.in is analysed exactly as written.
+const LINK_CAND = /(?:https?:\/\/|www\.)[^\s<>"'()]+|(?<![a-z0-9@._-])[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d+)?(?:[/?#][^\s<>"'()]*)?/g;
+const LEET_HOST = [[/0/g, 'o'], [/1/g, 'l'], [/3/g, 'e'], [/4/g, 'a'], [/5/g, 's'], [/7/g, 't']];
+
+function isOfficialHost(host) {
+  return OFFICIAL.some((d) => host === d || host.endsWith('.' + d));
+}
+
+/** Lower-case without changing string length, so offsets still point into the original. */
+function lowerSameLength(s) {
+  let out = '';
+  for (const ch of s) {
+    const l = ch.toLowerCase();
+    out += l.length === ch.length ? l : ch;
+  }
+  return out;
+}
 
 /**
- * Find links in normalised text and describe how risky each one looks.
- * @param {string} text normalised text
+ * Find links in a message and describe how risky each one looks.
+ * Uses the platform URL parser, so "https://sbi.co.in:x@evil.com" is read as evil.com.
+ * @param {string} original NFC message text (offsets in the result refer to it)
  */
-export function analyseLinks(text) {
+export function analyseLinks(original) {
+  const text = lowerSameLength(original);
   const links = [];
-  for (const m of text.matchAll(LINK_RE)) {
-    const raw = m[0].replace(/[.,;:!?)\]]+$/, '');
-    const hostPart = raw.replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#]/)[0];
-    const host = hostPart.split(':')[0];
-    const tld = host.split('.').pop();
+  for (const m of text.matchAll(LINK_CAND)) {
+    const raw = m[0].replace(/[.,;:!?\]]+$/, '');
+    const hasScheme = /^(https?:\/\/|www\.)/.test(raw);
+    let host = '';
+    let userinfo = false;
+    try {
+      const u = new URL(/^https?:\/\//.test(raw) ? raw : 'http://' + raw);
+      host = u.hostname.replace(/\.$/, '');
+      userinfo = !!(u.username || u.password);
+    } catch {
+      continue;
+    }
+    const labels = host.split('.');
+    const tld = labels[labels.length - 1];
+    const rawHost = raw.replace(/^https?:\/\//, '').split(/[/?#:@]/)[0];
+    // Plain numbers like "10.30" or "1.5" are prices or times, not links (the URL parser would read them as IPs).
+    if (!hasScheme && /^[\d.]+$/.test(rawHost) && !/^\d{1,3}(\.\d{1,3}){3}$/.test(rawHost)) continue;
+    const isIp = /^\d{1,3}(\.\d{1,3}){3}$/.test(host);
+    // Without a scheme, only count it as a link if it ends in a known domain ending
+    // (so "rs.500" or "Dr.Mehta" are not links) or contains one in the middle ("sbi.co.in.evil.zip").
+    if (!hasScheme && !isIp && !TLDS.has(tld) && !labels.slice(1, -1).some((l) => TLDS.has(l))) continue;
+    if (!hasScheme && /^\d+(\.\d+)+$/.test(host) && !isIp) continue;
     const flags = [];
     if (SHORTENERS.includes(host)) flags.push('shortener');
     if (MESSENGER_LINKS.includes(host)) flags.push('messenger');
-    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) flags.push('ip');
+    if (isIp) flags.push('ip');
     if (raw.startsWith('http://')) flags.push('http');
-    const official = OFFICIAL.some((d) => host === d || host.endsWith('.' + d));
+    const official = !userinfo && !host.startsWith('xn--') && !host.includes('.xn--') && isOfficialHost(host);
     if (!official) {
-      if (RISKY_TLDS.includes(tld)) flags.push('risky_tld');
+      if (RISKY_TLDS.includes(tld) || (!TLDS.has(tld) && !isIp)) flags.push('risky_tld');
       const parts = host.replace(/\.[a-z]+$/, '').split(/[-.]/);
       const brandy = parts.some((p) => BRANDS.some((b) => p === b || (b.length >= 4 && p.includes(b))));
       const bait = BAIT.some((w) => host.includes(w));
       const shady = parts.length > 1 || bait || RISKY_TLDS.includes(tld);
-      if ((brandy && shady) || bait) {
-        if (!SHORTENERS.includes(host) && !MESSENGER_LINKS.includes(host)) flags.push('lookalike');
+      // amaz0n.in, paytm.c0m: digits standing in for letters of a real name.
+      let deleet = host;
+      for (const [re, ch] of LEET_HOST) deleet = deleet.replace(re, ch);
+      const leet = deleet !== host && (isOfficialHost(deleet) || isOfficialHost(deleet.replace(/l/g, 'i')) || BRANDS.some((b) => b.length >= 4 && deleet.includes(b) && !host.includes(b)));
+      // A real company name hidden before an "@" or inside a longer host.
+      const hidden = userinfo || host.startsWith('xn--') || host.includes('.xn--') || OFFICIAL.some((d) => d.includes('.') && host.includes(d + '.'));
+      if (((brandy && shady) || bait || leet || hidden) && !SHORTENERS.includes(host) && !MESSENGER_LINKS.includes(host)) {
+        flags.push('lookalike');
       }
     }
     links.push({ raw, host, official, flags, start: m.index, end: m.index + raw.length });
@@ -543,25 +615,40 @@ function re(src) {
   return r;
 }
 
-function findAll(src, text, guard) {
+/**
+ * All matches of one pattern. With `rule.negationGuard`, a match is skipped when a negation word
+ * appears inside the match or up to 30 characters earlier in the same clause.
+ * With `rule.warningGuard`, it is also skipped when the clause is a warning ("beware of … scams").
+ * With `rule.excludeClause`, it is skipped when the clause matches that pattern.
+ */
+function findAll(src, text, rule) {
   const spans = [];
   for (const m of text.matchAll(re(src))) {
     if (m[0].length === 0) continue;
-    if (guard && NEGATION.test(text.slice(Math.max(0, m.index - 12), m.index))) continue;
-    spans.push([m.index, m.index + m[0].length]);
+    const s = m.index;
+    const e = s + m[0].length;
+    if (rule.negationGuard || rule.warningGuard || rule.excludeClause) {
+      const [a, b] = clauseAround(text, s, e);
+      const near = text.slice(Math.max(a, s - 30), e);
+      const clause = text.slice(a, b);
+      if (rule.negationGuard && NEG_WORD.test(near)) continue;
+      if (rule.warningGuard && (NEG_WORD.test(clause) || WARNING_WORD.test(clause))) continue;
+      if (rule.excludeClause && re(rule.excludeClause).test(clause)) continue;
+    }
+    spans.push([s, e]);
   }
   return spans;
 }
 
 function matchRule(rule, text) {
   if (rule.any) {
-    const spans = rule.any.flatMap((p) => findAll(p, text, rule.negationGuard));
+    const spans = rule.any.flatMap((p) => findAll(p, text, rule));
     return spans.length ? spans : null;
   }
   if (rule.all) {
     const spans = [];
     for (const group of rule.all) {
-      const g = group.flatMap((p) => findAll(p, text, rule.negationGuard));
+      const g = group.flatMap((p) => findAll(p, text, rule));
       if (!g.length) return null;
       spans.push(...g);
     }
@@ -621,11 +708,11 @@ export function runRules(message) {
       spans: spans.map(toOrig),
     });
   }
-  const links = analyseLinks(text);
+  const links = analyseLinks(original);
   const linkFlags = new Map();
   for (const l of links) for (const f of l.flags) {
     if (!linkFlags.has(f)) linkFlags.set(f, []);
-    linkFlags.get(f).push([l.start, l.end]);
+    linkFlags.get(f).push([l.start, l.end]);  // already offsets into `original`
   }
   for (const [flag, spans] of linkFlags) {
     hits.push({
@@ -635,7 +722,7 @@ export function runRules(message) {
       strong: false,
       advice: 'link',
       reason: LINK_REASONS[flag],
-      spans: spans.map(toOrig),
+      spans,
     });
   }
   if (links.length && links.every((l) => l.official)) {
@@ -648,7 +735,7 @@ export function runRules(message) {
         en: 'The only link points to a real company or government website. (Still, open the app yourself instead of tapping links.)',
         hi: 'लिंक किसी असली कंपनी या सरकारी वेबसाइट का है। (फिर भी लिंक दबाने की जगह ख़ुद ऐप खोलें।)',
       },
-      spans: links.map((l) => toOrig([l.start, l.end])),
+      spans: links.map((l) => [l.start, l.end]),
     });
   }
   const scamScore = hits.filter((h) => h.kind === 'scam').reduce((a, h) => a + h.weight, 0);

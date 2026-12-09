@@ -57,6 +57,14 @@ export function speak(text, lang, onChange) {
   return { fellBack };
 }
 
+/** true / false if the voice list is known, null if the browser has not listed its voices yet. */
+export function hasVoiceFor(prefix) {
+  if (!speechSupported()) return false;
+  loadVoices();
+  if (!voices.length) return null;
+  return !!pickVoice(prefix);
+}
+
 export function stopSpeaking() {
   if (speechSupported()) window.speechSynthesis.cancel();
   speaking = false;

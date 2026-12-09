@@ -72,6 +72,22 @@
   "probability": 0.0016357250158020198
  },
  {
+  "input": " hello ",
+  "probability": 0.016560203366628442
+ },
+ {
+  "input": "a\u001cb\u001fc",
+  "probability": 0.01931640685506975
+ },
+ {
+  "input": "😀😀 Share OTP now 🎉",
+  "probability": 0.01594008564921572
+ },
+ {
+  "input": " line sep",
+  "probability": 0.03128971110094068
+ },
+ {
   "input": "Dear SBI customer, your YONO account will be blocked today due to pending KYC. Update PAN immediately: http://sbi-kyc-update.xyz/login",
   "probability": 0.9957490191443493
  },

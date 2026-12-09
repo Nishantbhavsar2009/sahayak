@@ -2,7 +2,7 @@ import { registerSW } from './sw-register.js';
 
 const $ = (id) => document.getElementById(id);
 const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
-const LABEL = { scam: 'Likely scam', careful: 'Be careful', safe: 'Looks safe' };
+const LABEL = { scam: 'Likely scam', careful: 'Be careful', safe: 'No clear signs' };
 
 function cell(tag, text, attrs = {}) {
   const el = document.createElement(tag);
@@ -38,13 +38,13 @@ function tag(v) {
 async function main() {
   const m = await (await fetch('/metrics.json')).json();
   const h = m.headline;
-  $('headline').textContent = `Caught ${h.caught} of ${h.scams} scam-style messages. Wrongly flagged ${h.false_alarms} of ${h.genuine} genuine messages.`;
-  $('headline-hi').textContent = `30 ठगी जैसे मैसेज में से ${h.caught} पकड़े। 30 सही मैसेज में से ${h.false_alarms} को ग़लती से ख़तरनाक बताया।`;
+  const k = m.results.karanverma19?.combined;
+  $('headline').textContent = `Caught ${h.caught} of ${h.scams} scam-style messages. Wrongly flagged ${h.false_alarms} of ${h.genuine} genuine messages. Probably optimistic: see below.`;
+  $('headline-hi').textContent = k ? `बाहर से लिए 120 मैसेज में: 60 ठगी वाले मैसेज में से ${k.flagged} पकड़े, 60 सही मैसेज में से ${k.false_alarms} को ग़लती से ख़तरनाक बताया। हमारे लिखे 60 मैसेज में: ${h.caught}/30 पकड़े, ${h.false_alarms}/30 ग़लत चेतावनी।` : '';
   $('commit').textContent = m.frozen_test_commit.slice(0, 7);
 
-  const k = m.results.karanverma19?.combined;
   if (k) {
-    $('external').textContent = `Caught ${k.flagged} of ${k.scams} scam messages (${pct(k.flagged, k.scams)}%), ${k.red} of them as "Likely scam". Wrongly flagged ${k.false_alarms} of ${k.genuine} legitimate messages (${pct(k.false_alarms, k.genuine)}%).`;
+    $('external').textContent = `Caught ${k.flagged} of ${k.scams} scam messages (${k.red} of them as "Likely scam"). Wrongly flagged ${k.false_alarms} of ${k.genuine} genuine messages.`;
   }
 
   const rows = [];
